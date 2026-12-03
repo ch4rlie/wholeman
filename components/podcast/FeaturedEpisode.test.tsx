@@ -13,6 +13,7 @@ const baseEpisode: Episode = {
   durationSeconds: 5687,
   durationLabel: "1h 35m",
   audioUrl: null,
+  image: null,
   episodeNumber: 20,
   link: "https://show/20",
 };
