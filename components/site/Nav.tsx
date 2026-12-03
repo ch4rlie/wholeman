@@ -1,10 +1,11 @@
 import { siteConfig } from "@/lib/site";
-import { nextCall } from "@/lib/call-schedule";
+import { callCta } from "@/lib/call-schedule";
 import { BrandLink } from "@/components/site/BrandLink";
 import { MobileMenu } from "@/components/site/MobileMenu";
 import Link from "next/link";
 
 export function Nav() {
+  const cta = callCta();
   return (
     <header className="sticky top-0 z-50 border-b border-white/5 bg-ink2/90 backdrop-blur">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3 md:px-10">
@@ -22,9 +23,8 @@ export function Nav() {
         </div>
 
         <a
-          href={nextCall().url}
-          target="_blank"
-          rel="noopener"
+          href={cta.href}
+          {...(cta.external ? { target: "_blank", rel: "noopener" } : {})}
           className="hidden rounded-md bg-copper px-4 py-2 font-sans text-xs font-semibold tracking-wide text-ink transition hover:brightness-110 md:inline-block"
         >
           Join the call →

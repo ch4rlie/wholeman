@@ -1,34 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { CALL_SESSIONS, nextCall, formatCallDate } from "@/lib/call-schedule";
+import { CALL_SESSIONS, nextCall, formatCallDate, callCta } from "@/lib/call-schedule";
 
-const on = (iso: string) => {
-  const s = nextCall(new Date(iso));
-  return { date: formatCallDate(s), url: s.url };
-};
+const AFTER_LAST = "2027-06-01T12:00:00Z"; // past everything in the list
 
 describe("call schedule", () => {
-  it("picks the next session and its own RSVP link", () => {
-    expect(on("2026-10-01T12:00:00Z")).toEqual({
-      date: "Thu, Oct 1",
-      url: "https://luma.com/ukej4fhh",
-    });
-  });
-
-  it("keeps showing a session while it is running", () => {
-    expect(on("2026-10-02T03:30:00Z").date).toBe("Thu, Oct 1");
-  });
-
-  it("rolls to the next session, and its link, once a call ends", () => {
-    expect(on("2026-10-02T04:01:00Z")).toEqual({
-      date: "Thu, Oct 15",
-      url: "https://luma.com/fdx8zavt",
-    });
-  });
-
-  it("stays on Thursdays across the November time change", () => {
-    expect(on("2026-11-10T12:00:00Z").date).toBe("Thu, Nov 12");
-  });
-
   it("is every other Thursday, in ascending order, all on luma.com", () => {
     const starts = CALL_SESSIONS.map((s) => Date.parse(s.start));
     expect(starts).toEqual([...starts].sort((a, b) => a - b));
@@ -43,9 +18,39 @@ describe("call schedule", () => {
     });
   });
 
-  // Tripwire: fails once the schedule is exhausted, so the list gets refilled.
-  it("still has an upcoming session", () => {
-    const last = Date.parse(CALL_SESSIONS[CALL_SESSIONS.length - 1].start);
-    expect(last).toBeGreaterThan(Date.now());
+  it("never lists the cancelled Thanksgiving session", () => {
+    expect(CALL_SESSIONS.map((s) => s.url)).not.toContain("https://luma.com/ohqsvok8");
+  });
+
+  it("keeps showing a session while it is running, then rolls over", () => {
+    expect(formatCallDate(nextCall(new Date("2026-10-02T03:30:00Z"))!)).toBe("Thu, Oct 1");
+    expect(formatCallDate(nextCall(new Date("2026-10-02T04:01:00Z"))!)).toBe("Thu, Oct 15");
+  });
+
+  it("reports no session once the schedule is used up", () => {
+    expect(nextCall(new Date(AFTER_LAST))).toBeNull();
+  });
+});
+
+describe("callCta", () => {
+  it("points at the next session's own Luma event", () => {
+    expect(callCta(new Date("2026-10-01T12:00:00Z"))).toEqual({
+      href: "https://luma.com/ukej4fhh",
+      external: true,
+      date: "Thu, Oct 1",
+    });
+  });
+
+  it("falls back to the contact form rather than a finished event", () => {
+    expect(callCta(new Date(AFTER_LAST))).toEqual({
+      href: "/apply",
+      external: false,
+      date: null,
+    });
+  });
+
+  it("never links to a session that has already happened", () => {
+    const cta = callCta(new Date(AFTER_LAST));
+    CALL_SESSIONS.forEach((s) => expect(cta.href).not.toBe(s.url));
   });
 });

@@ -2,12 +2,11 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { siteConfig } from "@/lib/site";
-import { formatCallDate, nextCall } from "@/lib/call-schedule";
+import { callCta } from "@/lib/call-schedule";
 
 export function BrotherhoodCall() {
   const { brotherhoodCall, callSchedule } = siteConfig;
-  const session = nextCall();
-  const nextDate = formatCallDate(session);
+  const cta = callCta();
   return (
     <section className="bg-ink py-16 md:py-20">
       <Container>
@@ -22,15 +21,16 @@ export function BrotherhoodCall() {
             <div><dt className="inline text-copper">Who: </dt><dd className="inline">{brotherhoodCall.who}</dd></div>
             <div><dt className="inline text-copper">Where: </dt><dd className="inline">{brotherhoodCall.where}</dd></div>
             <div><dt className="inline text-copper">When: </dt><dd className="inline">{callSchedule.cadence} · {callSchedule.time}</dd></div>
-            <div><dt className="inline text-copper">Next call: </dt><dd className="inline">{nextDate}</dd></div>
+            {cta.date && (
+              <div><dt className="inline text-copper">Next call: </dt><dd className="inline">{cta.date}</dd></div>
+            )}
           </dl>
           <a
-            href={session.url}
-            target="_blank"
-            rel="noopener"
+            href={cta.href}
+            {...(cta.external ? { target: "_blank", rel: "noopener" } : {})}
             className="mt-7 inline-block rounded-md bg-copper px-7 py-3 font-sans text-sm font-semibold tracking-wide text-ink transition hover:brightness-110"
           >
-            Save my seat — free
+            {cta.date ? "Save my seat — free" : "Ask about the next call →"}
           </a>
         </Reveal>
       </Container>

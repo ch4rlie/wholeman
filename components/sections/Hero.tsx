@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
-import { nextCall } from "@/lib/call-schedule";
+import { callCta } from "@/lib/call-schedule";
 
 export function Hero() {
+  const cta = callCta();
   return (
     <section className="relative flex min-h-[88vh] flex-col items-center justify-center overflow-hidden px-6 text-center">
       <Image
@@ -22,9 +23,8 @@ export function Hero() {
         <p className="max-w-2xl font-sans text-base leading-relaxed text-muted">{siteConfig.hero.mission}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <a
-            href={nextCall().url}
-            target="_blank"
-            rel="noopener"
+            href={cta.href}
+            {...(cta.external ? { target: "_blank", rel: "noopener" } : {})}
             className="rounded-md bg-copper px-7 py-3 font-sans text-sm font-semibold tracking-wide text-ink transition hover:brightness-110"
           >
             {siteConfig.hero.primaryCta}

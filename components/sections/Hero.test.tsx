@@ -2,13 +2,13 @@ import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { Hero } from "./Hero";
 import { siteConfig } from "@/lib/site";
-import { nextCall } from "@/lib/call-schedule";
+import { callCta } from "@/lib/call-schedule";
 
 describe("Hero", () => {
   it("makes the brotherhood call the primary CTA", () => {
     render(<Hero />);
     const primary = screen.getByRole("link", { name: siteConfig.hero.primaryCta });
-    expect(primary).toHaveAttribute("href", nextCall().url);
+    expect(primary).toHaveAttribute("href", callCta().href);
   });
 
   it("links the secondary CTA to /circles and keeps a podcast link", () => {

@@ -4,12 +4,11 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { EmberBackground } from "@/components/ui/EmberBackground";
 import { siteConfig } from "@/lib/site";
-import { formatCallDate, nextCall } from "@/lib/call-schedule";
+import { callCta } from "@/lib/call-schedule";
 
 export function Circles() {
   const { circles, brotherhoodCall, callSchedule } = siteConfig;
-  const session = nextCall();
-  const nextDate = formatCallDate(session);
+  const cta = callCta();
   return (
     <section id="circles" className="relative isolate overflow-hidden border-t border-white/5 py-16 md:py-24">
       <EmberBackground />
@@ -35,12 +34,11 @@ export function Circles() {
                 <div><dt className="inline text-copper">Where: </dt><dd className="inline">{brotherhoodCall.where}</dd></div>
               </dl>
               <a
-                href={session.url}
-                target="_blank"
-                rel="noopener"
+                href={cta.href}
+                {...(cta.external ? { target: "_blank", rel: "noopener" } : {})}
                 className="mt-6 inline-block self-start rounded-md bg-copper px-6 py-3 font-sans text-sm font-semibold tracking-wide text-ink transition hover:brightness-110"
               >
-                RSVP for {nextDate} — free
+                {cta.date ? `RSVP for ${cta.date} — free` : "Ask about the next call →"}
               </a>
               <p className="mt-2 font-sans text-[11px] text-faint">{callSchedule.cadence} · {callSchedule.time}</p>
             </div>

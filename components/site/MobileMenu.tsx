@@ -3,10 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
-import { nextCall } from "@/lib/call-schedule";
+import { callCta } from "@/lib/call-schedule";
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
+  const cta = callCta();
 
   return (
     <div className="md:hidden">
@@ -44,9 +45,8 @@ export function MobileMenu() {
               </Link>
             ))}
             <a
-              href={nextCall().url}
-              target="_blank"
-              rel="noopener"
+              href={cta.href}
+              {...(cta.external ? { target: "_blank", rel: "noopener" } : {})}
               onClick={() => setOpen(false)}
               className="mt-4 rounded-md bg-copper px-4 py-3 text-center font-sans text-xs font-semibold uppercase tracking-wide text-ink"
             >
