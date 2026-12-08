@@ -1083,11 +1083,14 @@ export default withMDX(nextConfig);
 
 - [ ] **Step 4: Add mdx-components.tsx at the repo root**
 
+Note the signature: in this Next.js version the installed docs state that
+`useMDXComponents` **takes no arguments** (`node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/mdx-components.md`).
+The components object is defined at module level and returned.
+
 ```tsx
 import type { MDXComponents } from "mdx/types";
 
-export function useMDXComponents(components: MDXComponents): MDXComponents {
-  return {
+const components: MDXComponents = {
     h2: ({ children }) => (
       <h2 className="mt-10 font-display text-2xl font-normal text-copperlight md:text-3xl">
         {children}
@@ -1102,9 +1105,11 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     ul: ({ children }) => (
       <ul className="mt-4 list-disc space-y-2 pl-5 font-sans text-[15px] text-muted">{children}</ul>
     ),
-    strong: ({ children }) => <strong className="text-bone">{children}</strong>,
-    ...components,
-  };
+  strong: ({ children }) => <strong className="text-bone">{children}</strong>,
+};
+
+export function useMDXComponents(): MDXComponents {
+  return components;
 }
 ```
 
