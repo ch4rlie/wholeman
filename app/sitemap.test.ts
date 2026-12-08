@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import sitemap from "./sitemap";
 import robots from "./robots";
+import { allContentRoutes } from "@/lib/content/registry";
 
 describe("sitemap", () => {
   it("lists every public route exactly once", () => {
@@ -29,5 +30,19 @@ describe("robots", () => {
     const r = robots();
     expect(r.sitemap).toBe("https://wholeman.org/sitemap.xml");
     expect(r.rules).toMatchObject({ userAgent: "*", allow: "/" });
+  });
+});
+
+describe("sitemap content coverage", () => {
+  it("includes every content route, so no page is left uncrawled", () => {
+    const urls = sitemap().map((e) => e.url);
+    for (const route of allContentRoutes()) {
+      expect(urls).toContain(`https://wholeman.org${route}`);
+    }
+  });
+
+  it("still has no duplicates once content is added", () => {
+    const urls = sitemap().map((e) => e.url);
+    expect(new Set(urls).size).toBe(urls.length);
   });
 });

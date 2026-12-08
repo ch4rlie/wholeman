@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { PILLAR_SLUGS, type PillarSlug } from "./types";
+import type { ComponentType } from "react";
+import { PILLAR_SLUGS, type PageMeta, type PillarSlug } from "./types";
 
 const CONTENT_ROOT = path.join(process.cwd(), "content");
 
@@ -32,4 +33,23 @@ export function allContentRoutes(): string[] {
     for (const spoke of spokeSlugs(pillar)) routes.push(`/${pillar}/${spoke}`);
   }
   return routes;
+}
+
+type LoadedPage = {
+  meta: PageMeta;
+  Content: ComponentType;
+};
+
+/**
+ * Loads a content file's exported metadata and component. The import paths
+ * keep a static prefix so the bundler can resolve the whole content directory.
+ */
+export async function loadPillar(pillar: PillarSlug): Promise<LoadedPage> {
+  const mod = await import(`../../content/${pillar}/index.mdx`);
+  return { meta: mod.meta as PageMeta, Content: mod.default };
+}
+
+export async function loadSpoke(pillar: PillarSlug, spoke: string): Promise<LoadedPage> {
+  const mod = await import(`../../content/${pillar}/${spoke}.mdx`);
+  return { meta: mod.meta as PageMeta, Content: mod.default };
 }
