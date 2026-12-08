@@ -49,6 +49,9 @@ export const metadata: Metadata = {
   creator: "Ccowl",
   publisher: "WholeMan",
   alternates: { canonical: "/" },
+  verification: {
+    google: "7Qbg1u1_8U_djN6fmjbfIX8EoAl79V2DtkCWY2nclAo",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
