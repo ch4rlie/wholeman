@@ -296,16 +296,67 @@ A `typecheck` script (`tsc --noEmit`) is added to `package.json`. No npm script
 currently runs the type checker, which is how a type error reached `main`
 earlier in this session.
 
+## The publishing pipeline
+
+This was originally scoped out, on the grounds that building a content engine
+before the content model is decided means building it twice. That condition is
+now satisfied: URLs, pillar/spoke relationships, interlinking rules and
+guardrails are all locked above. The pipeline is therefore in scope.
+
+### Content as data, not as routes
+
+`@next/mdx` can make `.mdx` files act as pages directly. **That is not the
+approach here.** File-per-route gives no single place to compute interlinks or
+the sitemap, so both would end up hand-maintained — exactly what the
+interlinking decision forbids.
+
+Instead, content is data that routes consume:
+
+```
+content/
+  nice-guy/
+    index.mdx                      → /nice-guy
+    people-pleasing-recovery.mdx   → /nice-guy/people-pleasing-recovery
+  marriage-crisis/
+  no-close-friends/
+  empty-after-success/
+```
+
+- `app/[pillar]/page.tsx` and `app/[pillar]/[spoke]/page.tsx` render them, with
+  `generateStaticParams` driven by the content tree.
+- Each MDX file exports typed metadata (title, description, pillar, archetype,
+  summary, published date) rather than YAML front matter. Exports are
+  type-checked by `tsc`; YAML is not.
+- **One content registry module** is the single source for routes, interlinks,
+  the sitemap, and the guardrails scan target list. Adding a file is the only
+  authoring step; every link and sitemap entry follows from it.
+
+Dependencies added: `@next/mdx`, `@mdx-js/loader`, `@mdx-js/react`, `@types/mdx`.
+`next.config.ts` is currently empty of options and gets the MDX plugin.
+
+### Per-page requirements
+
+Every pillar and spoke page renders: the generated interlink block, the
+crisis-resources line, the "this is not therapy" line, canonical metadata, and
+JSON-LD. These come from shared components, so the guardrails test checks the
+content, not twelve copies of the boilerplate.
+
 ## Out of scope
 
-Deliberately excluded, each needing its own spec and plan:
+1. **Measurement** — Search Console ingestion and the ledger read cycle. There
+   is nothing to read until the property accumulates data, which given the
+   property was created today means roughly Q1 2027.
+2. **A fifth pillar, or spokes beyond the twelve archetypes.** Both need
+   evidence from the log rather than enthusiasm.
 
-1. **The MDX publishing pipeline** — content dependencies, the front-matter
-   schema, pillar and spoke route handlers, generated interlinking, JSON-LD.
-2. **Writing the pillar hubs and spokes** — via `ship-page`, once the model is
-   locked.
-3. **Measurement** — Search Console ingestion and the ledger read cycle, once
-   there is data to read.
+## Order of work
 
-The line is drawn here because building a content engine before the content model
-is decided means building it twice.
+The implementation plan sequences roughly as:
+
+1. Guardrails test + the `lib/site.ts:108` reword, so nothing afterwards can
+   ship an unsupportable claim.
+2. `robots.ts`, `sitemap.ts`, `typecheck` script.
+3. Skill pack installed and adapted; `docs/seo-plan.md` and `docs/seo-log.md`
+   created.
+4. MDX pipeline, content registry, pillar and spoke routes.
+5. The four pillar hubs, then the twelve archetype spokes.
