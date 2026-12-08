@@ -8,10 +8,16 @@ describe("call schedule", () => {
     const starts = CALL_SESSIONS.map((s) => Date.parse(s.start));
     expect(starts).toEqual([...starts].sort((a, b) => a - b));
     const HOUR = 3600_000;
-    starts.slice(1).forEach((t, i) =>
-      // 14 days apart, give or take the hour daylight saving moves the UTC time.
-      expect(Math.abs(t - starts[i] - 14 * 24 * HOUR)).toBeLessThanOrEqual(HOUR),
-    );
+    const FORTNIGHT = 14 * 24 * HOUR;
+    starts.slice(1).forEach((t, i) => {
+      // A whole number of fortnights apart, so a cancelled session (Thanksgiving)
+      // leaves a 28-day gap without looking like a broken cadence. The tolerance
+      // absorbs the hour daylight saving shifts the UTC time by.
+      const gap = t - starts[i];
+      const fortnights = Math.round(gap / FORTNIGHT);
+      expect(fortnights).toBeGreaterThanOrEqual(1);
+      expect(Math.abs(gap - fortnights * FORTNIGHT)).toBeLessThanOrEqual(HOUR);
+    });
     CALL_SESSIONS.forEach((s) => {
       expect(s.url).toMatch(/^https:\/\/luma\.com\/[a-z0-9]+$/);
       expect(formatCallDate(s)).toMatch(/^Thu, /);

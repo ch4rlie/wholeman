@@ -15,7 +15,8 @@ export const CALL_SESSIONS: CallSession[] = [
   { start: "2026-10-16T02:00:00Z", url: "https://luma.com/fdx8zavt" },
   { start: "2026-10-30T02:00:00Z", url: "https://luma.com/41p1c3xw" },
   { start: "2026-11-13T03:00:00Z", url: "https://luma.com/z859mluz" },
-  // Nov 26 (ohqsvok8) was cancelled for Thanksgiving and removed.
+  // Nov 26 (ohqsvok8) was cancelled for Thanksgiving, hence the 28-day gap.
+  { start: "2026-12-11T03:00:00Z", url: "https://luma.com/sdftf2eq" },
 ];
 
 // Keep advertising a session until it is over, then roll to the next one.
