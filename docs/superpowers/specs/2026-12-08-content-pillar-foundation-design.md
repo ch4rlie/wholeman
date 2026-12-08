@@ -154,11 +154,47 @@ it checks, for a given slug:
 The disproven section is the point of the whole document. Without it, a session
 six weeks from now re-proposes an idea that has already failed.
 
-### Prerequisite, not an assumption
+### Search Console setup (in scope)
 
-Whether `wholeman.org` has a Search Console property is unknown. It is recorded
-as a prerequisite in the plan's ops section rather than assumed. `gsc_read.py`
-additionally needs a service account with access to the property.
+**There is no Search Console property yet.** This is pulled into scope rather
+than deferred to the measurement cycle, for one reason: Search Console collects
+no retroactive data. Every week without a property is a week of query data that
+cannot be recovered later.
+
+Verification route, given current access:
+
+- The domain already carries a `google-site-verification` TXT record from
+  Workspace setup, and DNS runs on Google Cloud DNS
+  (`ns-cloud-c{1..4}.googledomains.com`). That token verifies ownership for
+  whichever Google account generated it — the Workspace owner's, not Charlie's.
+  Charlie has no admin or DNS access, so **the DNS / Domain-property route is
+  blocked.**
+- **Chosen route: a URL-prefix property for `https://wholeman.org/`, verified by
+  HTML meta tag.** Next.js supports this natively through
+  `metadata.verification.google` in `app/layout.tsx`, so it is a one-line change
+  deployed by git push. No admin access and no DNS edit required.
+- Limitation accepted: a URL-prefix property does not cover `www.` or `http://`
+  variants. The site's canonical is non-www, so this costs nothing. If DNS
+  access arrives later, a Domain property can be added alongside.
+
+`gsc_read.py` additionally needs a service account granted access to the
+property. That is recorded in the plan's ops section and is not needed until
+there is data to read.
+
+### Consequence: the first months are blind
+
+With no historical data, the `search-console-read` cycle has nothing to read for
+roughly the first quarter. The plan must therefore judge early work on
+**indexing and crawl coverage**, not on clicks or CTR, and must not churn young
+pages on the basis of sparse data. Ledger rows written now get read dates in
+2027, not in January.
+
+### Bing Webmaster Tools
+
+Added at the same time. Bing can import verified properties straight from Search
+Console, so it costs one extra step. It matters disproportionately here because
+several AI assistants ground their answers in Bing's index, which is the
+`ai-visibility` play.
 
 ## Guardrails
 
