@@ -408,12 +408,25 @@ import path from "node:path";
 const SCAN_DIRS = ["lib", "app", "components", "content"] as const;
 const SCAN_EXTENSIONS = [".ts", ".tsx", ".mdx"] as const;
 
-function walk(dir: string, found: string[]): void {
+/**
+ * Directories holding the rules themselves rather than published copy.
+ * `lib/guardrails` defines every banned phrase as a string literal, so scanning
+ * it would flag its own rulebook.
+ */
+const SCAN_EXCLUDE_DIRS = ["lib/guardrails"] as const;
+
+function isExcluded(root: string, full: string): boolean {
+  const rel = path.relative(root, full).split(path.sep).join("/");
+  return SCAN_EXCLUDE_DIRS.some((dir) => rel === dir || rel.startsWith(`${dir}/`));
+}
+
+function walk(root: string, dir: string, found: string[]): void {
   if (!fs.existsSync(dir)) return;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
+    if (isExcluded(root, full)) continue;
     if (entry.isDirectory()) {
-      walk(full, found);
+      walk(root, full, found);
     } else if (
       SCAN_EXTENSIONS.some((ext) => entry.name.endsWith(ext)) &&
       !entry.name.includes(".test.")
@@ -426,12 +439,17 @@ function walk(dir: string, found: string[]): void {
 /** Every file the guardrails apply to. Absolute paths. */
 export function scanTargets(root: string = process.cwd()): string[] {
   const found: string[] = [];
-  for (const dir of SCAN_DIRS) walk(path.join(root, dir), found);
+  for (const dir of SCAN_DIRS) walk(root, path.join(root, dir), found);
   return found.sort();
 }
 ```
 
-Test files are excluded because they deliberately contain banned phrases as fixtures.
+Two exclusions, both deliberate:
+
+- **Test files** deliberately contain banned phrases as fixtures.
+- **`lib/guardrails/`** is the rulebook. `phrases.ts` lists every banned phrase as
+  a string literal, so scanning it would report a violation for each rule it
+  defines.
 
 - [ ] **Step 2: Write the failing test**
 
@@ -458,6 +476,16 @@ describe("the published site", () => {
   it("scans something, so a broken glob cannot pass silently", () => {
     expect(scanTargets().length).toBeGreaterThan(20);
   });
+
+  it("never scans its own rulebook", () => {
+    const scanned = scanTargets().map((f) => path.relative(process.cwd(), f));
+    expect(scanned.some((f) => f.startsWith("lib/guardrails"))).toBe(false);
+  });
+
+  it("does scan the site copy and the content directory", () => {
+    const scanned = scanTargets().map((f) => path.relative(process.cwd(), f));
+    expect(scanned).toContain("lib/site.ts");
+  });
 });
 ```
 
@@ -469,7 +497,9 @@ The second test matters: a scanner pointed at an empty file list passes every ch
 export PATH="/home/charlie/.nvm/versions/node/v24.15.0/bin:$PATH" && /home/charlie/wholeman/node_modules/.bin/vitest run lib/guardrails/repo.test.ts
 ```
 
-Expected: FAIL, reporting `lib/site.ts: [hard] trained facilitator`.
+Expected: FAIL, reporting `lib/site.ts: [hard] trained facilitator`. If it also
+reports `lib/guardrails/phrases.ts`, the exclusion is not working — fix the
+exclusion, do not add phrases to the allowlist.
 
 - [ ] **Step 4: Fix the claim**
 
