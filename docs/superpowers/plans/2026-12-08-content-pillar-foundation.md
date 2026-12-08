@@ -979,21 +979,23 @@ Expected: FAIL — cannot resolve `./CrisisNote`.
 
 - [ ] **Step 3: Write CrisisNote**
 
-Create `components/content/CrisisNote.tsx`. The copy is written so the guardrails scan passes: it says what this is, not what it is a substitute for.
+Create `components/content/CrisisNote.tsx`. **It renders `siteConfig.disclaimer` rather than its own copy.**
+
+That is not a shortcut, it is the only version that works. `siteConfig.disclaimer` already contains both required lines — "It is not therapy, counseling, or a substitute for professional mental health treatment" and the 988 line — and it is already one of the five `APPROVED_REFERRALS`. Hard-coding fresh copy here would use the word `therapy` outside an allowlisted sentence, so the guardrail would flag the very component built to satisfy guardrail rule 4. Deriving it also means the site has one canonical crisis sentence instead of two that can drift apart.
 
 ```tsx
+import { siteConfig } from "@/lib/site";
+
 export function CrisisNote() {
   return (
     <aside className="mt-12 rounded-md border border-copper/30 bg-copper/5 p-5 font-sans text-[13px] leading-relaxed text-muted">
-      <p>
-        <strong className="text-copperlight">This is peer support among men, not therapy.</strong>{" "}
-        If you are in crisis or thinking about harming yourself, contact emergency services or
-        call/text 988 (US) right away.
-      </p>
+      <p>{siteConfig.disclaimer}</p>
     </aside>
   );
 }
 ```
+
+The component's own source therefore contains no clinical vocabulary at all, and the guardrail stays green with no allowlist change and no test change.
 
 - [ ] **Step 4: Write Interlinks**
 
@@ -1029,7 +1031,7 @@ export PATH="/home/charlie/.nvm/versions/node/v24.15.0/bin:$PATH" && /home/charl
 
 Expected: PASS, 4 component tests, and the repo guardrail test still passes — the new copy must not trip it.
 
-If `repo.test.ts` now flags `CrisisNote.tsx` for `therapy`, the sentence differs from the allowlisted ones. Either reword it to avoid the vocabulary entirely, or add the exact sentence to `APPROVED_REFERRALS`. Prefer rewording.
+If `repo.test.ts` flags `CrisisNote.tsx`, the component is hard-coding copy instead of rendering `siteConfig.disclaimer`. Fix the component. Do not add anything to `APPROVED_REFERRALS` — that list has an exact-count guard precisely so it cannot grow casually.
 
 - [ ] **Step 6: Commit**
 
