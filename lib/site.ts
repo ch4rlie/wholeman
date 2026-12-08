@@ -105,7 +105,7 @@ export const siteConfig = {
       "WholeMan circles are small groups of men who tell the truth, own their lives, and have each other's backs. It starts with one honest conversation.",
     header: "Go deeper: join a circle.",
     body:
-      "A circle is a small group of men (6 to 8) who meet regularly with a trained facilitator. Same men, every session. That's where the real trust and accountability get built. This is where the work goes from \"a good call\" to a brotherhood that has your back week after week.",
+      "A circle is a small group of men (6 to 8) who meet regularly with a facilitator who has done the work himself. Same men, every session. That's where the real trust and accountability get built. This is where the work goes from \"a good call\" to a brotherhood that has your back week after week.",
     bullets: [
       "Small, consistent group of 6 to 8 men",
       "Facilitated sessions with clear agreements",

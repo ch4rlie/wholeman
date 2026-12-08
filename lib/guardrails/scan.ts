@@ -1,4 +1,4 @@
-import { APPROVED_REFERRALS, CLINICAL_VOCAB, HARD_BANNED, REPEL_PATTERNS } from "./phrases";
+import { APPROVED_FRAGMENTS, APPROVED_REFERRALS, CLINICAL_VOCAB, HARD_BANNED, REPEL_PATTERNS } from "./phrases";
 
 export type GuardrailRule = "hard" | "clinical" | "repel";
 
@@ -20,7 +20,7 @@ function escapeRegExp(value: string): string {
 /** Remove approved referral sentences so their vocabulary is invisible to the scan. */
 function stripApproved(text: string): string {
   let out = text;
-  for (const approved of APPROVED_REFERRALS) {
+  for (const approved of [...APPROVED_REFERRALS, ...APPROVED_FRAGMENTS]) {
     out = out.split(approved).join(" ");
   }
   return out;

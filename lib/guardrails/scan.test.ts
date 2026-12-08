@@ -37,4 +37,12 @@ describe("scanText", () => {
     expect(scanText("a.mdx", "anger management class", { metadata: true })).toHaveLength(1);
     expect(scanText("a.mdx", "anger management class")).toEqual([]);
   });
+
+  it("allows short approved fragments like the FAQ heading", () => {
+    expect(scanText("a.mdx", "Is this therapy?")).toEqual([]);
+  });
+
+  it("still flags the same vocabulary outside an approved fragment", () => {
+    expect(scanText("a.mdx", "Is this therapy good?").some((v) => v.phrase === "therapy")).toBe(true);
+  });
 });

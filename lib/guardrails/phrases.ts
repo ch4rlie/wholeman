@@ -37,6 +37,12 @@ function faqAnswer(question: string): string {
   return entry.a;
 }
 
+function faqQuestion(question: string): string {
+  const entry = siteConfig.circlesFaq.find((f) => f.q === question);
+  if (!entry) throw new Error(`Guardrails allowlist references a missing FAQ: "${question}"`);
+  return entry.q;
+}
+
 /**
  * Exact approved sentences, stripped from the text before the context-sensitive
  * scan. Sourced from siteConfig so they cannot drift from what the site shows.
@@ -48,6 +54,16 @@ export const APPROVED_REFERRALS: readonly string[] = [
   faqAnswer("What if I'm really struggling right now?"),
   siteConfig.whoFor.notItems[0],
   siteConfig.survival.recognize,
+];
+
+/**
+ * Short approved phrases — headings and questions the site legitimately uses,
+ * too short to carry the sentence list's length guard. Sourced from siteConfig
+ * so they cannot drift. Stripped before the context-sensitive scan, exactly
+ * like APPROVED_REFERRALS.
+ */
+export const APPROVED_FRAGMENTS: readonly string[] = [
+  faqQuestion("Is this therapy?"),
 ];
 
 /**
