@@ -79,13 +79,28 @@ intent split the signal and compete with each other.
 
 | Pillar hub | The searcher | Archetypes it owns | Example spokes |
 |---|---|---|---|
-| `/nice-guy` | Resentful, no boundaries, says yes and hates himself for it | Nice Guy, People Pleaser, Chameleon | nice guy syndrome in men; why being nice isn't working; people-pleasing recovery |
-| `/marriage-crisis` | His marriage is failing and he has lost himself inside it | Controller | wife says I'm emotionally unavailable; who am I outside my marriage |
-| `/no-close-friends` | No one to call. Isolated by design and ashamed of it | Lone Wolf | men with no friends; making real friends in your forties |
-| `/empty-after-success` | Got the things, feels nothing | Performer | successful but miserable; achieved everything and feel empty |
+| `/nice-guy` | Resentful, no boundaries, says yes and hates himself for it | Nice Guy, People Pleaser, Chameleon, Rescuer, Victim | nice guy syndrome in men; why being nice isn't working; people-pleasing recovery |
+| `/marriage-crisis` | His marriage is failing and he has lost himself inside it | Controller, Stoic, Protector | wife says I'm emotionally unavailable; who am I outside my marriage |
+| `/no-close-friends` | No one to call. Isolated by design and ashamed of it | Lone Wolf, Avoider | men with no friends; making real friends in your forties |
+| `/empty-after-success` | Got the things, feels nothing | Performer, Perfectionist | successful but miserable; achieved everything and feel empty |
 
-Each pillar maps onto archetypes that already exist in `lib/site.ts` (`survival`).
-The site's own language is the pillar language; nothing new is invented.
+### The archetypes are the spoke inventory
+
+`lib/site.ts` (`survival`) already defines **twelve** archetypes, each with a
+`belief` line: Nice Guy, People Pleaser, Lone Wolf, Performer, Chameleon,
+Controller, Stoic, Rescuer, Protector, Perfectionist, Victim, Avoider. The table
+above assigns all twelve to a pillar, with no archetype left unmapped and none
+assigned twice.
+
+This matters more than it looks. Each archetype is a man describing himself in
+his own words, and each `belief` line is already the emotional core of a page.
+That gives **twelve first spokes that need no new strategy work** — three to five
+per pillar, enough to make every pillar hub non-thin on day one. The site's own
+language is the pillar language; nothing new is invented.
+
+A spoke per archetype is the starting inventory, not a limit. Search demand will
+justify spokes that map to no archetype, and those are added through the normal
+pipeline.
 
 **"Awakening" is not a pillar.** It is the destination rather than the pain, so
 nobody searches for it while hurting. It earns its place as spokes inside the
