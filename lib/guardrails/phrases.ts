@@ -11,9 +11,20 @@ export const HARD_BANNED = [
   "professionally trained",
   "clinically proven",
   "evidence-based",
+  "evidence based",
   "we diagnose",
   "we treat",
   "our therapists",
+  "our therapist",
+  "our counselors",
+  "our counsellors",
+  // Bare credential words, deliberately broad: the business makes no
+  // certification claim of any kind, so there is no legitimate use of these.
+  "certified",
+  "accredited",
+  "credentialed",
+  "staff psychologist",
+  "mental health professional",
 ] as const;
 
 /**
@@ -22,13 +33,29 @@ export const HARD_BANNED = [
  */
 export const CLINICAL_VOCAB = [
   "licensed",
+  "licenced",
+  "licence",
   "therapy",
+  "therapies",
   "therapist",
+  "therapists",
+  "psychotherapy",
+  "psychotherapist",
   "counseling",
   "counselling",
+  "counselor",
+  "counselors",
+  "counsellor",
+  "counsellors",
   "treatment",
+  "treatments",
   "clinical",
   "diagnosis",
+  "diagnose",
+  "diagnosed",
+  "diagnosing",
+  "psychologist",
+  "psychiatrist",
 ] as const;
 
 function faqAnswer(question: string): string {
