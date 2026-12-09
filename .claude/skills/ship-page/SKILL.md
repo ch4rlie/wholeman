@@ -33,22 +33,51 @@ Narrow, buyable, scoped pages are the growth engine: "who makes X for my Y", com
    - **Scoped is not enough** if a vendor you didn't check sells the thing. Complete the list first.
    - Reseller numbers are not facts. Use the manufacturer's own page.
    - Expect to catch several errors per page. Log them; that's the pass working.
-7. **Diagram.** Generate SVG from code using the house tokens, validate it as XML, render it to PNG and **look at the PNG**. Check that the headline isn't contradicted by any row of its own data, and that no text overflows. Iterate. The same PNG becomes the featured or OG image.
-8. **Publish as a draft first.** Create the draft (WordPress example: `wp post create file.html --post_status=draft --post_name=<slug> --porcelain`). Import the featured image, then set the SEO title, meta description and excerpt. **Diff the stored content against your file**: only a trailing newline may differ, and this catches sanitiser and encoding damage. Then publish.
-   - Replacing a featured image later? Re-save the post afterwards, or the SEO plugin may keep serving the old og:image.
+7. **Diagram.** Generate SVG from code using the house tokens, validate it as XML, render it to PNG and **look at the PNG**. Check that the headline isn't contradicted by any row of its own data, and that no text overflows. Iterate. On this project the SVG is inlined in the page; there is no og:image pipeline to feed the PNG into.
+8. **Publish.** There is no CMS and no draft state. A page is an MDX file under
+   `content/<pillar>/<slug>.mdx`; publishing it is a commit pushed to `main`,
+   which Vercel deploys. Adding the file is the whole authoring step — routes,
+   interlinks and the sitemap are all derived from the content tree by
+   `lib/content/registry.ts`, so none of them is ever edited by hand.
+   - The file exports typed `meta` (title, description, pillar, archetype,
+     summary, published) rather than YAML front matter, because `tsc` checks
+     exports and does not check YAML.
+   - **Run the local gates before pushing**, since they are the draft step this
+     stack doesn't have: `vitest run` (the guardrails fail the build on any
+     claim implying clinical training — see the `content-guardrails` skill),
+     `tsc --noEmit`, and `next build`.
+   - There is no featured-image or og:image pipeline on this project. The
+     diagram from step 7, if the page has one, is an inline asset in the page.
 
-   **Publishing on this project:** pages are MDX files under `content/<pillar>/`,
-   published by committing and pushing to `main`, which Vercel deploys. There is no
-   CMS. Adding a file is the whole authoring step: routes, interlinks and the
-   sitemap are all derived from the content tree by `lib/content/registry.ts`.
-   Verify with `scripts/verify_live.sh /<pillar>/<spoke>` after the deploy
-   completes.
-
-9. **Verify live:** `SITE=https://… scripts/verify_live.sh <slug>` must print PASS. It checks status, one H1, the diagram, og:image, twitter card, breadcrumbs, self-canonical, indexable, meta description, sitemap, llms.txt, and every internal link.
-10. **Link it in** from the hub and sibling pages. Back up each page first. Use exact `assert count == 1` replacements and diff afterwards.
+9. **Verify live:** `BASE_URL=https://wholeman.org bash .claude/skills/ship-page/scripts/verify_live.sh /<pillar>/<slug>`
+   must print PASS. `BASE_URL` defaults to `https://wholeman.org`, so it can be
+   omitted in production and set to a preview deployment's origin otherwise.
+   The nine checks it performs, and nothing more:
+   HTTP 200 (following redirects), a non-empty `<title>`, a meta description, a
+   canonical link, a JSON-LD block that parses (required on both page types —
+   `CollectionPage` on a hub, `Article` on a spoke), a link to `/circles`, a
+   link to `/apply`, the crisis-resources number, and the path listed in
+   `/sitemap.xml`.
+   - It does **not** check H1 count, og:image, Twitter cards, breadcrumbs,
+     indexability, `llms.txt`, or internal links page by page. Don't claim it
+     did. Wait for the Vercel deploy to finish before running it; against an
+     undeployed path every check fails for the same uninteresting reason.
+10. **Linking in needs no edits.** The spoke's `pillar` export is the only
+    relationship declared, and the build derives the link up to the hub, the two
+    sibling links, `/circles` and `/apply` from it. Hand-written cross-links are
+    forbidden by the design — a hand-maintained link set rots the moment the
+    fifth page ships. If a link you want isn't generated, change
+    `lib/content/interlinks.ts` so every page gets it, never one page's prose.
     - **Correct any existing copy the new research contradicts.** These corrections are often the most valuable output of a session (wrong vendor lists, wrong model labels, stale prices).
     - Don't rewrite pages still in their evaluation window. Corrections and links only.
-11. **Record it:** an `llms.txt` entry, the plan inventory, a ledger row with a backticked slug, hypothesis, metric and read date, a pipeline update, and a log entry listing sources and self-caught errors. Push or deploy only when the owner says so, then re-verify. Remind the owner about cache purges.
+11. **Record it:** the plan inventory, a ledger row with a backticked slug,
+    hypothesis, metric and read date, a pipeline update, and a log entry listing
+    sources and self-caught errors, in `docs/seo-plan.md` and `docs/seo-log.md`.
+    Push or deploy only when the owner says so, then re-verify.
+    - **No `llms.txt` on this project.** Nothing generates or serves one, so
+      there is no entry to write. Don't add the file as a side effect of
+      shipping a page; it is its own decision with its own ledger row.
+    - No cache purge step: Vercel invalidates on deploy.
 
 ## Red flags
 | Thought | Reality |
@@ -60,6 +89,6 @@ Narrow, buyable, scoped pages are the growth engine: "who makes X for my Y", com
 | "This query is evidence for my page" | Check it's the same thing. Similar names can be a different product, model or era |
 | "The forum or reseller numbers are close enough" | Manufacturer sources only. Otherwise write "not published" |
 | "The diagram code looks right" | Render it and look. Contradictions and overflow only show in the image |
-| "I'll skip the draft step" | The stored-content diff catches CMS sanitising before readers see it |
+| "I'll skip the local gates and just push" | There is no draft state here. `vitest run`, `tsc --noEmit` and `next build` are the only thing between a bad page and readers |
 | A scripted edit and the diff shows every line changed | Line endings were converted. Revert and write with `newline=''` |
 | "The broad topic is green, ship it" | Broad topics are more likely to carry an AI Overview. Narrowing to one model or version often finds a cleaner SERP |

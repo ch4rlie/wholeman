@@ -27,6 +27,13 @@ describe("spokeInterlinks", () => {
     expect(hrefs).toContain("/nice-guy/y");
     expect(hrefs).not.toContain("/nice-guy/x");
   });
+
+  it("gives the reader a way to act, last in the list", () => {
+    const hrefs = spokeInterlinks("nice-guy", "x", ["x", "y", "z"]).map((l) => l.href);
+    expect(hrefs).toContain("/apply");
+    expect(hrefs.at(-1)).toBe("/apply");
+    expect(hrefs.at(-2)).toBe("/circles");
+  });
 });
 
 describe("pillarInterlinks", () => {

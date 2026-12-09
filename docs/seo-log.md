@@ -28,3 +28,36 @@ Append-only. Newest last. Include self-caught errors.
   excluding `.claude/**` in `vitest.config.mts` rather than by deleting the
   example.
 - Published: `/nice-guy`, `/nice-guy/the-nice-guy`.
+
+## 2026-12-08 — review findings fixed
+
+- `verify_live.sh`: the JSON-LD extraction used two greedy `.*` against a
+  document Next.js serves on ~19 lines with 22 `</script` closers, so it
+  captured ~3 KB of React flight data and reported invalid JSON-LD on pages
+  whose JSON-LD was fine. A check that always fails trains the operator to
+  ignore it. Replaced with a `type="application/ld+json">[^<]*` capture, proven
+  against the prerendered HTML for both page types. Also added `-L` (a 308
+  would have failed the status check) and `grep -qF` for the sitemap lookup.
+- Spec contradiction resolved: § Interlinking gave a spoke no `/apply` link
+  while § `verify_live.sh` required one, and the script had simply dropped the
+  check. Resolved for the reader — `/apply` is now generated onto every spoke,
+  last, and the script checks it.
+- Pillar hubs render `CollectionPage` JSON-LD listing their spokes; the
+  script's JSON-LD check is now required rather than skipped on hubs.
+- Both content routes now set per-page OpenGraph. They had been inheriting the
+  homepage's `og:title`/`og:description`/`og:url` from `app/layout.tsx`, so
+  every shared content URL rendered the homepage card with `og:url` pointing at
+  `/` and fighting the page's own canonical. `app/layout.tsx` untouched.
+- `content-guardrails/SKILL.md` rewritten for this project. As installed it
+  described socalprerunner — a `GUARDED_CREDENTIALS` list in `src/config/site`,
+  cheerio over `dist/**/*.html`, "no job too small" — and never mentioned
+  `lib/guardrails/`. The skill is the mechanism meant to keep the guardrail
+  alive across sessions, and it was pointing at the wrong one. The unrunnable
+  `examples/policy.test.ts` is deleted (superseding the earlier decision to
+  exclude it) and replaced by a pointer to the real tests. Noted in it that
+  `public/` is outside `SCAN_DIRS` and so bypasses the guardrail.
+- `ship-page/SKILL.md`: removed the WordPress draft workflow, the `SITE=` env
+  var, the wrong script path, the hand-written interlinking step and the
+  `llms.txt` requirement, and replaced the invented check list with the nine
+  checks the script performs. No `llms.txt` exists or is generated; recorded as
+  not implemented rather than quietly dropped.

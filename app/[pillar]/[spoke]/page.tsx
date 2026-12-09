@@ -29,6 +29,12 @@ export async function generateMetadata({
     title: meta.title,
     description: meta.description,
     alternates: { canonical: `/${pillar}/${spoke}` },
+    openGraph: {
+      title: meta.title,
+      description: meta.description,
+      url: `/${pillar}/${spoke}`,
+      type: "article",
+    },
   };
 }
 

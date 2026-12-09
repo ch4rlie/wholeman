@@ -5,7 +5,7 @@ import { Footer } from "@/components/site/Footer";
 import { Container } from "@/components/ui/Container";
 import { CrisisNote } from "@/components/content/CrisisNote";
 import { Interlinks } from "@/components/content/Interlinks";
-import { pillarInterlinks } from "@/lib/content/interlinks";
+import { humanize, pillarInterlinks } from "@/lib/content/interlinks";
 import { hasPillarHub, loadPillar, spokeSlugs } from "@/lib/content/registry";
 import { PILLAR_SLUGS, isPillarSlug } from "@/lib/content/types";
 
@@ -27,6 +27,12 @@ export async function generateMetadata({
     title: meta.title,
     description: meta.description,
     alternates: { canonical: `/${pillar}` },
+    openGraph: {
+      title: meta.title,
+      description: meta.description,
+      url: `/${pillar}`,
+      type: "article",
+    },
   };
 }
 
@@ -36,6 +42,18 @@ export default async function PillarPage({ params }: { params: Promise<{ pillar:
 
   const { meta, Content } = await loadPillar(pillar);
   const spokes = spokeSlugs(pillar);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: meta.title,
+    description: meta.description,
+    url: `https://wholeman.org/${pillar}`,
+    publisher: { "@type": "Organization", name: "WholeMan", url: "https://wholeman.org" },
+    hasPart: spokes.map((s) => ({
+      "@type": "Article",
+      url: `https://wholeman.org/${pillar}/${s}`,
+    })),
+  };
 
   return (
     <>
@@ -51,9 +69,10 @@ export default async function PillarPage({ params }: { params: Promise<{ pillar:
             </div>
             {spokes.length > 0 && (
               <Interlinks
+                label="In this pillar"
                 links={spokes.map((s) => ({
                   href: `/${pillar}/${s}`,
-                  label: s.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase()),
+                  label: humanize(s),
                 }))}
               />
             )}
@@ -63,6 +82,10 @@ export default async function PillarPage({ params }: { params: Promise<{ pillar:
         </article>
       </main>
       <Footer />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
     </>
   );
 }
