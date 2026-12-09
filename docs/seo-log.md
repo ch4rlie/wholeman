@@ -130,3 +130,56 @@ sitemap edit — which is the registry design working as intended. Built HTML
 confirms `CollectionPage` on the hub, `Article` on the spoke, one `/apply` and
 two `/circles` links on each, hub-to-spoke and spoke-to-hub links derived, and
 988 present on both. `verify_live.sh` still to run once Vercel has deployed.
+
+## 2026-12-09 — internal linking: content pages were orphans
+
+Found while reviewing internal linking, not by a test. The four content pages
+had **no inbound internal links at all**. Nav is Circles / Coaching / About /
+Podcast; the footer had social links and the disclaimer and no navigation; the
+homepage linked `/circles`, `/podcast`, `/coaching`, `/apply`, `/about` and
+nothing else. The pages were reachable only through `sitemap.xml`, so link
+equity flowed out of them to `/circles` and `/apply` and none flowed in.
+
+`verify_live.sh` did not catch this and cannot: all nine of its checks look at
+links going **out** of the page under test. Inbound linking is a property of the
+rest of the site, which is exactly the blind spot the skill warns about when it
+lists what the script does not check.
+
+**Two fixes, both derived from the content tree.**
+
+- `publishedPillars()` — pillars with a hub on disk, in declared order. The
+  footer renders one link per entry, sitewide, under a labelled `nav` landmark.
+  Filtering by hub presence matters: `dynamicParams = false` means a pillar
+  without an `index.mdx` would 404.
+- `archetypeRoutes()` — maps each published spoke's `meta.archetype` to its
+  route. The homepage archetype accordion renders "Read more on <archetype> →"
+  for the archetypes that have a page. This is the most contextually relevant
+  internal link on the site: the panel already states that archetype's belief
+  and how it shows up, so the link sits inside matching copy rather than in
+  boilerplate. Links appear as spokes ship, with no list to maintain.
+
+`archetypeRoutes` reads the `archetype` field out of the meta export as text
+rather than importing the MDX, because vitest has no MDX plugin and an import
+fails there. It throws if a content file has no parseable `archetype` field at
+all, since `tsc` does not typecheck MDX exports and a silent null would quietly
+drop a link the page should have had. Same approach `content-meta.test.ts`
+already uses.
+
+Footer anchor text is the literal pillar name ("Marriage Crisis", "No Close
+Friends"), chosen over softer phrasing for anchor-text relevance, accepting that
+those words now appear on every page including `/circles` and `/apply`.
+
+**Not done, deliberately.** No pillars added to the main nav. It has four slots
+and carries the strongest internal signal on the site; adding four more would
+halve the prominence of `/circles`, the only commercial page. Revisit at roughly
+ten content pages with a single nav slot pointing at an index that lists the
+pillars — one slot, same equity flow, cleaner hierarchy.
+
+The archetype links live inside accordion panels that are `hidden` when
+collapsed. The markup is in the HTML either way, so the links are discoverable;
+hidden content is generally given less weight than visible content, which is
+accepted here since the panel is one click from open.
+
+Verification: 157 tests across 30 files, `tsc --noEmit` clean, build green.
+Built HTML confirms the homepage now links both hubs and both spokes, and that
+every page carries the footer pillar links.

@@ -3,9 +3,14 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Accordion } from "@/components/ui/Accordion";
 import { siteConfig } from "@/lib/site";
+import { archetypeRoutes } from "@/lib/content/registry";
+import Link from "next/link";
 
 export function SurvivalStrategies() {
   const { header, lede, prompt, recognize, strategies } = siteConfig.survival;
+  // Derived from the content tree: a link appears here the moment the spoke for
+  // that archetype ships, and there is no list to maintain by hand.
+  const routes = archetypeRoutes();
   return (
     <section id="survival" className="border-t border-white/5 bg-gradient-to-b from-[#0d0c0a] to-ink py-16 md:py-24">
       <Container>
@@ -55,6 +60,14 @@ export function SurvivalStrategies() {
                         ))}
                       </ul>
                     </div>
+                    {routes[s.name] && (
+                      <Link
+                        href={routes[s.name]}
+                        className="inline-block font-sans text-sm text-copperlight underline decoration-copper/40 underline-offset-4 transition hover:text-bone"
+                      >
+                        Read more on {s.name} <span aria-hidden="true">→</span>
+                      </Link>
+                    )}
                   </div>
                 ),
               }))}
