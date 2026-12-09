@@ -71,8 +71,10 @@ Every row needs a hypothesis, a metric and a read date; without a read date noth
 
 | Slug | Change | Hypothesis | Metric | Read date |
 |---|---|---|---|---|
+| `/marriage-crisis` | New pillar hub, shipped with one spoke so it is not thin on day one | The SERP for this pain is written almost entirely to wives about their husbands. A page addressed to the man himself has no editorial competitor, and that framing is the differentiator rather than the keyword | Impressions on queries containing "emotionally unavailable", "lost myself" or "alone in my marriage"; `/apply` enquiries attributed to the pillar | 2027-04-01 |
+| `/marriage-crisis/emotionally-unavailable` | First spoke. Targets "my wife says I'm emotionally unavailable" | The man who was just told this searches the exact sentence and lands only on pages coaching the person who said it. Answering him directly wins the click even from a weak position | Position and CTR on that query and its variants | 2027-04-01 |
 
-Intentionally empty. The foundation work and the two pages published on 2026-12-08 are recorded in `docs/seo-log.md`; rows start with the first page shipped through the `ship-page` gates, and because there is no data to read yet, their read dates fall in 2027, not in January.
+The foundation work and the two pages published on 2026-12-08 are recorded in `docs/seo-log.md`. Read dates fall in 2027 because the property has no data before then; nothing above is judged in January.
 
 ## 5. Opportunity pipeline (ranked)
 
@@ -84,7 +86,7 @@ A pillar hub with no spokes is thin, so each hub ships with its spokes close beh
 
 | # | Route | The searcher | Content file |
 |---|---|---|---|
-| 1 | `/marriage-crisis` | His marriage is failing and he has lost himself inside it | `content/marriage-crisis/index.mdx` |
+| 1 | `/marriage-crisis` | His marriage is failing and he has lost himself inside it | published 2026-12-09 |
 | 2 | `/no-close-friends` | No one to call. Isolated by design and ashamed of it | `content/no-close-friends/index.mdx` |
 | 3 | `/empty-after-success` | Got the things, feels nothing | `content/empty-after-success/index.mdx` |
 
@@ -100,7 +102,7 @@ All twelve `siteConfig.survival` archetypes are mapped to exactly one pillar, wi
 | `/nice-guy` | The Rescuer | to write |
 | `/nice-guy` | The Victim | to write |
 | `/marriage-crisis` | The Controller | to write |
-| `/marriage-crisis` | The Stoic | to write |
+| `/marriage-crisis` | The Stoic | published 2026-12-09 as `/marriage-crisis/emotionally-unavailable` |
 | `/marriage-crisis` | The Protector | to write |
 | `/no-close-friends` | The Lone Wolf | to write |
 | `/no-close-friends` | The Avoider | to write |
