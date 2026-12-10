@@ -258,3 +258,97 @@ spoke.
 
 Verification: 158 tests across 30 files, `tsc --noEmit` clean, build green, all
 four marriage-crisis routes prerendered.
+
+## 2026-12-10 — nice-guy completed, and its two original pages rewritten
+
+Four spokes shipped, completing the pillar's five mapped archetypes. Both pages
+published on 2026-12-08 were also rewritten, which needs its own justification
+below.
+
+**Gate 1 — SERP test.** Five searches. **AI Overview status: unknown** for all,
+still not checked live.
+
+- `The People Pleaser`: NPR, Psychology Today (twice), Simply Psychology, Calm,
+  PsychCentral, HuffPost, Irish Times, Mel Robbins. This head term is **not
+  winnable** and the page is not written as though it were. The search tool
+  explicitly found nothing addressed to men except one Modest Man piece, so the
+  bet is the male-framed long tail.
+- `The Chameleon`: the SERP sits beside clinical identity content — The Mighty
+  twice, mentalhealth.com — and the search summary noted the experience is most
+  often associated with a specific condition. **No condition is named on the
+  page and none is implied.** It adds a line, above the body, that real distress
+  about this deserves proper help rather than a circle. Useful verified reframe
+  taken from that SERP: adapting between contexts is normal, so the page's claim
+  is narrowed to losing the unadapted version.
+- `The Rescuer`: "savior complex" is held by Healthline and Cleveland Clinic and
+  is not winnable either, so the page targets the behaviour and treats the label
+  as a label. Two things the SERP established and the page states: popular
+  writing frames this as male but sources push back on that, and the serious
+  material is thinner than the article volume suggests.
+- `The Victim`: **the most hostile SERP of the set.** Mostly "10 warning signs"
+  and a YourTango piece on "disheartening things" men with this pattern say.
+  Shaming content, and some men searching this were genuinely wronged. A page
+  telling them it is their mindset would be harmful. The archetype's own
+  `wayForward` line already solves it — not responsible for what happened,
+  responsible for what happens next — so the page leads with the first half,
+  which is the half every competitor drops, and says plainly that if the harm is
+  current rather than past, the crisis resources come first.
+- `nice guy syndrome`: SERP is mostly **book-summary** content — Shortform,
+  Blinkist, Goodreads, an archive.org PDF of the book itself — rather than pages
+  answering the question for the man asking it. That is the gap the rewrite
+  targets.
+
+**Attribution handled carefully.** Robert Glover popularised the term in *No
+More Mr. Nice Guy*; sources could not confirm the phrase predates him, so the
+page says populariser, not inventor, and gives no publication year because the
+sources disagree (copyright page 2000, Shortform 2003). His profession is **not
+described**, for two reasons: the words for it are on the guardrail's banned
+list, and borrowing a clinician's credentials to lend this site weight is
+precisely what the guardrail exists to prevent. His framing is attributed to
+him; his authority is not transferred to us.
+
+**Why the two 2026-12-08 pages were rewritten rather than left alone.** The plan
+rules out churning a young page, and that rule is about reacting to performance
+data. This was not that — there is no data. Three structural facts:
+
+1. They were 228 and 184 words against 549–687 for everything shipped since, so
+   the hub that should rank for the pillar term was the weakest page in its own
+   cluster.
+2. They **cannibalised each other** — same "how it shows up" list, same
+   "strategy was adaptive" point, same closing step. Hub and spoke competing for
+   one query.
+3. They were foundation scaffolding and never went through these gates at all:
+   no SERP test, no fact-check pass. The log's own record of the first
+   gate-shipped pages is 2026-12-09.
+
+Now differentiated: the hub owns the territory and names the five shapes, the
+spoke owns the term and goes deep on the resentment mechanism. 586 and 621
+words.
+
+**Gate 6 — self-caught errors.** Seven.
+
+- "When a woman sets a boundary she is often praised for it" — **cut entirely.**
+  An unverified comparative claim about how women's boundaries are received,
+  used to make a point about men. Nothing checked supported it.
+- "Almost nobody passes that test cleanly" → cut the prevalence claim.
+- "shame has never once produced agency in anyone" → "shame is not the thing
+  that produces agency". An absolute, never checked.
+- "Most men who run this pattern cannot answer it" → "Many".
+- "It usually lands as a verdict" → "often".
+- "Expect to be slightly less liked" → "You may end up a little less
+  universally liked". A specific prediction nothing supports.
+- "That is the diagnostic, and it is nearly unfailing" → "That is the test, and
+  it is a reliable one". Both halves wrong: clinical-flavoured and overstated.
+
+**The guardrail caught two of my own violations**, both the word "diagnose" in a
+sentence *denying* a clinical claim — "not a condition anyone can diagnose you
+with". That is the third time a negation has tripped it and the second time it
+has been the right call anyway, since the fix reads better. Worth noting the
+near-miss: "diagnostic" is **not** on the list, because only `diagnose`,
+`diagnosed`, `diagnosing` and `diagnosis` are. I caught that one by reading, not
+by test. The list should probably match the stem.
+
+**Gate 7 — no diagram** on any of the six. Same reason as the pillar before it.
+
+Verification: 158 tests across 30 files, `tsc --noEmit` clean, build green, all
+ten content routes prerendered. Thinnest page on the site is now 549 words.

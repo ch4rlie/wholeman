@@ -77,6 +77,12 @@ Every row needs a hypothesis, a metric and a read date; without a read date noth
 | `/marriage-crisis/need-to-control` | Second spoke. Targets "my wife says I'm controlling" | The SERP is mostly addressed to the partner, but unlike the other queries in this pillar some pages do speak to the man, so the gap is narrower. The bet is the framing: anxiety rather than dominance, paired with refusing to let that excuse the effect | Position and CTR on "controlling husband" variants; whether the page attracts the wrong audience, read as `/apply` enquiries that have to be turned away | 2027-04-01 |
 | `/marriage-crisis/cant-open-up` | Third spoke. Targets "can't open up to my wife" and humour-as-deflection | Weakest competitive position in the pillar: Mensline, Good Men Project and Simply Psychology already address men directly here. Ranking is not the bet — pillar depth and the internal link to the hub are | Impressions, and whether the hub's own position improves once the pillar has three spokes | 2027-04-01 |
 
+| `/nice-guy/people-pleasing` | Fourth spoke | Head term is unwinnable (NPR, Psychology Today, Calm, Mel Robbins). The bet is the male-framed long tail, and that the pushback men get for setting boundaries is a thing nobody writes about | Impressions on male-qualified people-pleasing queries | 2027-04-01 |
+| `/nice-guy/different-with-everyone` | Fifth spoke | SERP sits next to clinical identity content, so the bet is the non-clinical framing: adapting is normal, losing the unadapted version is the problem | Position on "different person with different people" variants | 2027-04-01 |
+| `/nice-guy/fixing-everyone` | Sixth spoke | "Savior complex" is owned by Healthline and Cleveland Clinic and is not winnable. Targets the behaviour, not the label | Impressions on fixing/rescuing phrasings rather than the label | 2027-04-01 |
+| `/nice-guy/feeling-powerless` | Seventh spoke | The whole SERP shames the reader ("warning signs", "disheartening things men say"). A page that does not shame is the entire differentiator | Position, and time on page as a weak proxy for whether the tone lands | 2027-04-01 |
+| `/nice-guy` + `/nice-guy/the-nice-guy` | Rewrote both from 228 and 184 words to 586 and 621, and de-duplicated them | They were foundation scaffolding that never went through the ship-page gates, were the thinnest pages in a seven-page cluster, and shared most of their body — hub and spoke competing for one query | Whether the hub rather than the spoke ranks for the pillar term | 2027-04-01 |
+
 The foundation work and the two pages published on 2026-12-08 are recorded in `docs/seo-log.md`. Read dates fall in 2027 because the property has no data before then; nothing above is judged in January.
 
 ## 5. Opportunity pipeline (ranked)
@@ -100,10 +106,10 @@ All twelve `siteConfig.survival` archetypes are mapped to exactly one pillar, wi
 | Pillar | Archetype | Status |
 |---|---|---|
 | `/nice-guy` | The Nice Guy | published 2026-12-08 as `/nice-guy/the-nice-guy` |
-| `/nice-guy` | The People Pleaser | to write |
-| `/nice-guy` | The Chameleon | to write |
-| `/nice-guy` | The Rescuer | to write |
-| `/nice-guy` | The Victim | to write |
+| `/nice-guy` | The People Pleaser | published 2026-12-10 as `/nice-guy/people-pleasing` |
+| `/nice-guy` | The Chameleon | published 2026-12-10 as `/nice-guy/different-with-everyone` |
+| `/nice-guy` | The Rescuer | published 2026-12-10 as `/nice-guy/fixing-everyone` |
+| `/nice-guy` | The Victim | published 2026-12-10 as `/nice-guy/feeling-powerless` |
 | `/marriage-crisis` | The Controller | published 2026-12-10 as `/marriage-crisis/need-to-control` |
 | `/marriage-crisis` | The Stoic | published 2026-12-09 as `/marriage-crisis/emotionally-unavailable` |
 | `/marriage-crisis` | The Protector | published 2026-12-10 as `/marriage-crisis/cant-open-up` |
