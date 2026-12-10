@@ -74,6 +74,9 @@ Every row needs a hypothesis, a metric and a read date; without a read date noth
 | `/marriage-crisis` | New pillar hub, shipped with one spoke so it is not thin on day one | The SERP for this pain is written almost entirely to wives about their husbands. A page addressed to the man himself has no editorial competitor, and that framing is the differentiator rather than the keyword | Impressions on queries containing "emotionally unavailable", "lost myself" or "alone in my marriage"; `/apply` enquiries attributed to the pillar | 2027-04-01 |
 | `/marriage-crisis/emotionally-unavailable` | First spoke. Targets "my wife says I'm emotionally unavailable" | The man who was just told this searches the exact sentence and lands only on pages coaching the person who said it. Answering him directly wins the click even from a weak position | Position and CTR on that query and its variants | 2027-04-01 |
 
+| `/marriage-crisis/need-to-control` | Second spoke. Targets "my wife says I'm controlling" | The SERP is mostly addressed to the partner, but unlike the other queries in this pillar some pages do speak to the man, so the gap is narrower. The bet is the framing: anxiety rather than dominance, paired with refusing to let that excuse the effect | Position and CTR on "controlling husband" variants; whether the page attracts the wrong audience, read as `/apply` enquiries that have to be turned away | 2027-04-01 |
+| `/marriage-crisis/cant-open-up` | Third spoke. Targets "can't open up to my wife" and humour-as-deflection | Weakest competitive position in the pillar: Mensline, Good Men Project and Simply Psychology already address men directly here. Ranking is not the bet — pillar depth and the internal link to the hub are | Impressions, and whether the hub's own position improves once the pillar has three spokes | 2027-04-01 |
+
 The foundation work and the two pages published on 2026-12-08 are recorded in `docs/seo-log.md`. Read dates fall in 2027 because the property has no data before then; nothing above is judged in January.
 
 ## 5. Opportunity pipeline (ranked)
@@ -101,9 +104,9 @@ All twelve `siteConfig.survival` archetypes are mapped to exactly one pillar, wi
 | `/nice-guy` | The Chameleon | to write |
 | `/nice-guy` | The Rescuer | to write |
 | `/nice-guy` | The Victim | to write |
-| `/marriage-crisis` | The Controller | to write |
+| `/marriage-crisis` | The Controller | published 2026-12-10 as `/marriage-crisis/need-to-control` |
 | `/marriage-crisis` | The Stoic | published 2026-12-09 as `/marriage-crisis/emotionally-unavailable` |
-| `/marriage-crisis` | The Protector | to write |
+| `/marriage-crisis` | The Protector | published 2026-12-10 as `/marriage-crisis/cant-open-up` |
 | `/no-close-friends` | The Lone Wolf | to write |
 | `/no-close-friends` | The Avoider | to write |
 | `/empty-after-success` | The Performer | to write |

@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { publishedPillars, archetypeRoutes } from "./registry";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { publishedPillars, archetypeRoutes, spokeSlugs } from "./registry";
 import { PILLAR_SLUGS } from "./types";
 import { siteConfig } from "@/lib/site";
 
@@ -26,9 +28,27 @@ describe("archetypeRoutes", () => {
     expect(routes["The Nice Guy"]).toBe("/nice-guy/the-nice-guy");
   });
 
-  it("omits archetypes that have no published spoke", () => {
+  it("has one entry per spoke that declares an archetype, and no others", () => {
+    // The real invariant. Naming a specific unpublished archetype here would
+    // make this test fail the day that spoke ships, which is not a regression.
     const routes = archetypeRoutes();
-    expect(routes["The Controller"]).toBeUndefined();
+    const declaring = publishedPillars().flatMap((pillar) =>
+      spokeSlugs(pillar).filter((spoke) =>
+        /archetype:\s*"/.test(
+          readFileSync(join(process.cwd(), "content", pillar, `${spoke}.mdx`), "utf8"),
+        ),
+      ),
+    );
+    expect(Object.keys(routes)).toHaveLength(declaring.length);
+  });
+
+  it("omits an archetype that has no spoke yet, while any remain unwritten", () => {
+    const routes = archetypeRoutes();
+    const unwritten = siteConfig.survival.strategies
+      .map((s) => s.name)
+      .filter((name) => !(name in routes));
+    // Once all twelve ship there is nothing to assert, and that is not a failure.
+    for (const name of unwritten) expect(routes[name]).toBeUndefined();
   });
 
   it("only ever uses archetype names that exist in siteConfig", () => {

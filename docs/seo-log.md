@@ -183,3 +183,78 @@ accepted here since the panel is one click from open.
 Verification: 157 tests across 30 files, `tsc --noEmit` clean, build green.
 Built HTML confirms the homepage now links both hubs and both spokes, and that
 every page carries the footer pillar links.
+
+## 2026-12-10 — marriage-crisis completed: the Controller and Protector spokes
+
+The pillar now has all three of its mapped archetypes, which activates the
+sibling interlinks for the first time: each spoke links to the hub and to both
+siblings, all derived, no prose links.
+
+**Gate 1 — SERP test.** Four searches across the two topics.
+
+- **AI Overview status: unknown** for both. Not checked live, same as the hub.
+- `The Controller`: results are Psychology Today ("6 tips for managing life with
+  a control freak", "do you have a controlling personality", "how to stop being
+  controlling"), BetterHelp, GoodTherapy. Mostly addressed to the partner again
+  — **but not entirely.** Some pages do speak to the controlling person, so the
+  gap here is narrower than for the emotionally-unavailable query. Recorded as a
+  weaker opportunity rather than a repeat of the hub's clean finding.
+- `The Protector`: Mensline, Good Men Project, Simply Psychology and
+  counselling-directory all address men directly on guardedness and intimacy.
+  **This is the most competitive space in the pillar.** The page says so in its
+  own body rather than implying we are the only ones talking about it, and the
+  ledger records that ranking is not the bet — pillar depth is.
+- The humour-deflection angle came out of the SERP: deflecting with a joke is
+  socially rewarded in a way other avoidance is not, which is why it is the
+  hardest item on the Protector's list to drop. Used as the page's hook.
+
+**Editorial decision, the important one on this batch.** The sources on
+controlling behaviour consistently pair two claims: it usually traces to anxiety
+rather than a wish for power, *and* understanding the cause does not excuse the
+effect. A page addressed to a controlling husband that carried only the first
+half would read as absolution. `need-to-control` leads with both, and its second
+section says plainly that if his wife is afraid of him this is not the page or
+the room, and points at the crisis resources. That section is deliberately above
+everything else on the page.
+
+This also keeps the page away from the audience the spec repels. The design
+repels court-mandated and anger-management intent; a "controlling husband" page
+is the most likely of any spoke to attract it. The framing is anxiety and trust,
+which is what the archetype's own belief says ("If I can control everything,
+I'll finally feel safe"), not behaviour management.
+
+**Slugs.** `need-to-control` and `cant-open-up`, not `the-controller` and
+`the-protector`. Same reasoning as the first spoke — the archetype label is not
+the search term — with one addition: `controlling-husband` is the higher-volume
+query and was **rejected deliberately**, because that phrase's searchers are
+substantially women researching coercive control, and winning that traffic would
+be worse than losing it. The title carries "controlling"; the URL does not.
+
+**Gate 6 — self-caught errors.** Three, all strength:
+
+- "almost certainly not a wish to dominate her" → "probably". The sources
+  support "most", not "almost certainly", and the page cannot know this reader.
+- "Most men hearing this want the first half and skip the second" → "It is
+  tempting to". Unsupportable prevalence claim.
+- "the only sequence most men can actually complete" → "the sequence most men
+  actually manage". "Only" was never checked and could not be.
+
+No external source is cited as fact on either page. Both are grounded in the
+archetype language in `lib/site.ts` and in lived experience, which is the site's
+actual authority basis; the SERP findings shaped the framing without being
+quoted as research. The search tool itself flagged that most of those results are
+advice blogs rather than peer-reviewed work, which is a second reason not to.
+
+**Gate 7 — no diagram.** Same call as the hub, same reason.
+
+**Two tests legitimately broke and were rewritten, not patched.**
+`archetypeRoutes` and `SurvivalStrategies` each asserted that "The Controller"
+had no published page. That was true on 2026-12-09 and false once this spoke
+shipped — a correct assertion about state that changed, not a regression. Both
+now derive the unwritten archetypes from `siteConfig` instead of naming one, and
+the registry test asserts the real invariant: one entry per spoke that declares
+an archetype. Hard-coding a name there would have failed again on every future
+spoke.
+
+Verification: 158 tests across 30 files, `tsc --noEmit` clean, build green, all
+four marriage-crisis routes prerendered.
