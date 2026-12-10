@@ -1,17 +1,29 @@
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { publishedPillars, archetypeRoutes, spokeSlugs } from "./registry";
 import { PILLAR_SLUGS } from "./types";
 import { siteConfig } from "@/lib/site";
 
 describe("publishedPillars", () => {
-  it("returns only pillars that have a hub on disk", () => {
+  it("returns exactly the pillars that have a hub on disk", () => {
+    // Checked against the filesystem rather than against a count. An earlier
+    // version asserted "fewer than all four", which encoded the project being
+    // unfinished and broke the day the last pillar shipped.
     const published = publishedPillars();
-    expect(published).toContain("nice-guy");
-    expect(published).toContain("marriage-crisis");
-    // Anti-vacuity: this must be a real filter, not every slug.
-    expect(published.length).toBeLessThan(PILLAR_SLUGS.length);
+    const onDisk = PILLAR_SLUGS.filter((p) =>
+      existsSync(join(process.cwd(), "content", p, "index.mdx")),
+    );
+    expect(published).toEqual(onDisk);
+    expect(published.length).toBeGreaterThan(0);
+  });
+
+  it("excludes a pillar whose hub is absent", () => {
+    const published = publishedPillars();
+    for (const pillar of PILLAR_SLUGS) {
+      if (existsSync(join(process.cwd(), "content", pillar, "index.mdx"))) continue;
+      expect(published).not.toContain(pillar);
+    }
   });
 
   it("preserves the declared pillar order so the footer is stable", () => {

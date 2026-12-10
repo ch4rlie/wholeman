@@ -83,6 +83,13 @@ Every row needs a hypothesis, a metric and a read date; without a read date noth
 | `/nice-guy/feeling-powerless` | Seventh spoke | The whole SERP shames the reader ("warning signs", "disheartening things men say"). A page that does not shame is the entire differentiator | Position, and time on page as a weak proxy for whether the tone lands | 2027-04-01 |
 | `/nice-guy` + `/nice-guy/the-nice-guy` | Rewrote both from 228 and 184 words to 586 and 621, and de-duplicated them | They were foundation scaffolding that never went through the ship-page gates, were the thinnest pages in a seven-page cluster, and shared most of their body — hub and spoke competing for one query | Whether the hub rather than the spoke ranks for the pillar term | 2027-04-01 |
 
+| `/no-close-friends` | Final two pillar hubs, completing all four | The "male loneliness epidemic" framing is repeated everywhere and the best recent data does not support it. Leading with what the numbers actually say — and reframing to the claim every source does support, that men under-use the friends they have — is a differentiator no competitor is using | Impressions on "men with no close friends" and whether the data framing earns links | 2027-04-01 |
+| `/no-close-friends/cant-ask-for-help` | Lone Wolf spoke | Self-reliance is the one pattern men get praised for, so nobody writes about its cost to the man running it | Position on help-seeking phrasings | 2027-04-01 |
+| `/no-close-friends/numbing-out` | Avoider spoke | Treats busyness and overwork as the same mechanism as drinking and scrolling, which the respectable-anaesthetic framing lets us say and a clinical publisher cannot | Impressions across the numbing behaviours rather than one of them | 2027-04-01 |
+| `/empty-after-success` | Fourth hub | SERP is coaching content and listicles with little editorial authority — the weakest page one in any of the four pillars. Best structural opportunity of the set | Position on "successful but empty" variants | 2027-04-01 |
+| `/empty-after-success/never-enough` | Performer spoke | Contingent self-worth explains why the win wore off, which is the question these searchers actually have | Impressions on rest-guilt and never-enough phrasings | 2027-04-01 |
+| `/empty-after-success/perfectionism` | Perfectionist spoke | The only topic in the set with real peer-reviewed research behind it, including a counterintuitive finding, so this page cites research where the others cannot | Whether citing research earns links the other spokes do not | 2027-04-01 |
+
 The foundation work and the two pages published on 2026-12-08 are recorded in `docs/seo-log.md`. Read dates fall in 2027 because the property has no data before then; nothing above is judged in January.
 
 ## 5. Opportunity pipeline (ranked)
@@ -96,8 +103,8 @@ A pillar hub with no spokes is thin, so each hub ships with its spokes close beh
 | # | Route | The searcher | Content file |
 |---|---|---|---|
 | 1 | `/marriage-crisis` | His marriage is failing and he has lost himself inside it | published 2026-12-09 |
-| 2 | `/no-close-friends` | No one to call. Isolated by design and ashamed of it | `content/no-close-friends/index.mdx` |
-| 3 | `/empty-after-success` | Got the things, feels nothing | `content/empty-after-success/index.mdx` |
+| 2 | `/no-close-friends` | No one to call. Isolated by design and ashamed of it | published 2026-12-10 |
+| 3 | `/empty-after-success` | Got the things, feels nothing | published 2026-12-10 |
 
 ### Explore — the eleven remaining archetype spokes
 
@@ -113,10 +120,10 @@ All twelve `siteConfig.survival` archetypes are mapped to exactly one pillar, wi
 | `/marriage-crisis` | The Controller | published 2026-12-10 as `/marriage-crisis/need-to-control` |
 | `/marriage-crisis` | The Stoic | published 2026-12-09 as `/marriage-crisis/emotionally-unavailable` |
 | `/marriage-crisis` | The Protector | published 2026-12-10 as `/marriage-crisis/cant-open-up` |
-| `/no-close-friends` | The Lone Wolf | to write |
-| `/no-close-friends` | The Avoider | to write |
-| `/empty-after-success` | The Performer | to write |
-| `/empty-after-success` | The Perfectionist | to write |
+| `/no-close-friends` | The Lone Wolf | published 2026-12-10 as `/no-close-friends/cant-ask-for-help` |
+| `/no-close-friends` | The Avoider | published 2026-12-10 as `/no-close-friends/numbing-out` |
+| `/empty-after-success` | The Performer | published 2026-12-10 as `/empty-after-success/never-enough` |
+| `/empty-after-success` | The Perfectionist | published 2026-12-10 as `/empty-after-success/perfectionism` |
 
 Spoke slugs follow the published convention (`the-nice-guy` for "The Nice Guy"); the exact slug is fixed when the page ships, and is permanent afterwards.
 

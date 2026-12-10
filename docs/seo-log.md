@@ -352,3 +352,102 @@ by test. The list should probably match the stem.
 
 Verification: 158 tests across 30 files, `tsc --noEmit` clean, build green, all
 ten content routes prerendered. Thinnest page on the site is now 549 words.
+
+## 2026-12-10 — all four pillars complete
+
+`/no-close-friends` and `/empty-after-success` shipped with their two spokes
+each. Sixteen content routes, all four pillars, all twelve archetypes mapped and
+published.
+
+**The finding of this batch, and the best one so far.** The "male loneliness
+epidemic" framing is repeated across this entire topic and **the best recent
+data does not support it.**
+
+- **Pew Research** surveyed 6,204 adults in September 2024 and reported in
+  January 2025 that men do not report loneliness more often than women and do
+  not have fewer close friends. What they do is turn to the people they have
+  less often for connection and support.
+- **Survey Center on American Life**: men with six or more close friends fell
+  55% → 27% since 1990; men with none rose 3% → 15%.
+- **YouGov**: roughly one in five men with no close friends, against about 12%
+  of women.
+- Scientific American, by contrast, reports men having fewer and less supportive
+  friendships than women, with the no-friends increase larger for men.
+
+**These sources genuinely conflict and the hub says so**, rather than picking
+the most dramatic figure. The honest reading: the long-term decline looks real,
+the men-are-lonelier claim is not what Pew found, and the thing every source
+supports is under-use of existing relationships. That is a smaller claim and a
+far more actionable one, and it maps exactly onto the Lone Wolf's own line —
+"You feel lonely but don't let anyone close." Numbers are attributed and
+date-stamped per the skill.
+
+**Gate 1 — SERP notes.** AIO status **unknown** for all six, still unchecked.
+
+- `empty-after-success` has the **weakest page one of any pillar**: coaching
+  content, listicles ("8 signs he's unfulfilled even if he's winning", "11
+  Unfortunate Traits"), Medium, a blogspot. The search tool itself noted little
+  rigorous research. Best structural opportunity in the set, and the hub says
+  plainly that most of what the reader has found is coaching content, which is
+  both true and a differentiator.
+- `perfectionism` is the **opposite case and the only one with real research**:
+  a *Journal of Individual Differences* study finding fear of failure mediates
+  the perfectionism–procrastination link, a Sirois et al. meta-analysis, and a
+  Western University thesis with a counterintuitive result — perfectionists may
+  not procrastinate more than anyone else, but are considerably more distressed
+  about the procrastinating they do. That reframe leads the page.
+- Two caveats stated **on** that page: none of the research is about men, so the
+  gendered framing elsewhere on this site is our observation and not a finding;
+  and properly-researched approaches exist for this that have nothing to do with
+  us, which it says while avoiding the banned vocabulary.
+- `numbing-out` required care. The archetype's own list includes porn, drinking
+  and gaming, and the SERP is depression-adjacent (headsupguys, BACP on
+  spotting depression in men). The page draws the line first: if it has stopped
+  being a choice, that is past what a room of men can do, and reading the page
+  instead would be its own avoidance. Its actual contribution is treating
+  busyness and overwork as the same mechanism as the shameful items — the
+  respectable anaesthetic nobody gets asked about.
+
+**Gate 6 — self-caught errors.** Ten, the most in any batch, concentrated in the
+hub because it is the only page leading with numbers.
+
+- Collapsed Pew's fieldwork date into its publication date. Now "surveyed 6,204
+  adults in September 2024 and reported in January 2025".
+- "does not hold up in the best recent data" → "is not what Pew found". The
+  first claimed the state of the evidence; only the second is checkable.
+- "advice that has never once worked on a man who needed it" → "rarely survives
+  contact with the moment it is needed". An absolute.
+- "The sequence is always the same, and it takes about four seconds" →
+  "usually the same, and it is over quickly". **Four seconds was invented** —
+  nobody measured it. Invented precision is worse than vagueness because it
+  reads as a finding.
+- "they work, immediately and every time" → "immediately and reliably".
+- "It is the one self-destructive pattern a man gets praised for" → "one of the
+  few".
+- "Men arrive here by two routes" → "often arrive here by one of two routes".
+- Three prevalence claims softened: "Most men reading this", "Most men find the
+  answer", and one more.
+
+**Three tests had encoded "this project is unfinished" and all three have now
+broken.** Worth recording as a pattern rather than three incidents:
+
+1. `archetypeRoutes` asserted "The Controller" had no page (broke 12-10 am).
+2. `SurvivalStrategies` asserted the same (broke 12-10 am).
+3. `publishedPillars` asserted `published.length < PILLAR_SLUGS.length` as an
+   anti-vacuity check, and `registry.test.ts` used `empty-after-success` as its
+   example of a pillar with no directory (both broke when the last pillar
+   shipped).
+
+Each was a correct assertion about state that legitimately changed, not a
+regression — but an anti-vacuity check should not assume incompleteness.
+`publishedPillars` now checks its result against the filesystem, and the
+missing-directory branch uses a slug that can never exist, with a cast and a
+comment explaining why a real pillar name was wrong there.
+
+**Gate 7 — no diagram** on any of the six. The loneliness statistics were the
+one genuine candidate in this batch, since three sources disagree and a chart
+would show that; not built, because the disagreement is the point and the hub
+makes it in two sentences.
+
+Verification: 159 tests across 30 files, `tsc --noEmit` clean, build green, all
+sixteen content routes prerendered.
