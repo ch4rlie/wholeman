@@ -74,16 +74,34 @@ session and still leave lighter.
 
 ## Your membership
 
-**You are a founding member of this circle, and there is no charge.** You are
-taking a risk on a circle with no track record, and we are not going to charge
-you for that.
+**Membership is $99 a month, month to month.** No joining fee, no minimum term,
+no annual commitment.
 
-If and when this circle moves to paid membership, you will be told well in
-advance, in writing, and you will decide then. Nothing starts automatically and
-no payment details are being collected now.
+**Nothing is charged until your circle actually meets.** This circle is still
+forming. You are not paying to sit on a waiting list — your first payment is due
+on the day of your first call, not the day you say yes. If the circle never
+fills, you never pay anything.
 
-You can step out at any time, for any reason. Tell your circle rather than
-disappearing — that is the only thing we ask on the way out.
+**You can cancel any month, for any reason, and keep whatever you got.** No exit
+fee and no last-month clause. If you cancel mid-month you keep your seat for the
+calls you have already paid for.
+
+That month-to-month structure is deliberate. This circle has no track record
+yet, and the honest way to handle that is not a discount — it is making sure you
+are never locked into something that isn't working. You are a founding member of
+this circle, which means your experience shapes what it becomes, and it means you
+can walk at the end of any month without a conversation about contracts.
+
+We will send payment details separately, before your first call. Nothing is
+collected now, and nothing will be charged automatically without you setting it
+up yourself.
+
+If money is the thing standing between you and this room, say so. We would
+rather know than lose you over it.
+
+Whenever you do step out, tell your circle rather than disappearing. Cancelling a
+payment is an administrative act; leaving seven men without a word is a different
+thing, and it is the only thing we ask of you on the way out.
 
 ---
 

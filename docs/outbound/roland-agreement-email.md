@@ -16,10 +16,17 @@ commit to you.
 
 Two things worth saying up front rather than leaving you to find them:
 
-**There is no charge for this circle.** You're a founding member of a circle with
-no track record, and we're not going to charge you for taking that risk. If it
-ever moves to paid membership you'll hear about it well in advance and decide
-then. We're not collecting any payment details now.
+**Circle membership is $99 a month, month to month.** My first email didn't name
+a price and it should have, so here it is before you go any further.
+
+Nothing is charged until the circle actually meets — your first payment is due on
+the day of your first call, not today. If the circle never fills, you never pay
+anything. You can cancel at the end of any month with no exit fee and no
+conversation about contracts. I'll send payment details separately, before the
+first call.
+
+If the money is the thing standing between you and this room, tell me. I'd rather
+know than lose you over it.
 
 **Confidentiality has two limits,** and they're in the Code of Conduct rather than
 buried: we'll break confidence if a man is in danger of taking his own life or
