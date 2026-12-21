@@ -7,10 +7,28 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { CONDUCT_INTRO, CONDUCT_REPORTING, CONDUCT_SECTIONS } from "@/lib/code-of-conduct";
 import { siteConfig } from "@/lib/site";
 
+const TITLE = "The WholeMan Code of Conduct";
+const DESCRIPTION =
+  "How WholeMan men behave in every space: the six agreements, what confidentiality covers and where it stops, and how to raise a concern.";
+const URL = "https://wholeman.org/code-of-conduct";
+
 export const metadata: Metadata = {
   title: "Code of Conduct",
-  description:
-    "How WholeMan men behave in every space: the six agreements, what confidentiality covers and where it stops, and how to raise a concern.",
+  description: DESCRIPTION,
+};
+
+/**
+ * `WebPage` rather than anything more specific: schema.org has no code-of-conduct
+ * type, and claiming a richer one to please a validator would be a lie about what
+ * this is. `publisher` keeps the WholeMan entity consistent across pages.
+ */
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: TITLE,
+  description: DESCRIPTION,
+  url: URL,
+  publisher: { "@type": "Organization", name: "WholeMan", url: "https://wholeman.org" },
 };
 
 // Nav links to the next brotherhood call, so refresh hourly as the schedule rolls over.
@@ -28,7 +46,7 @@ export default function CodeOfConductPage() {
                 The container
               </p>
               <h1 className="max-w-3xl font-display text-4xl font-normal md:text-5xl">
-                <span className="italic text-copperlight">The WholeMan Code of Conduct</span>
+                <span className="italic text-copperlight">{TITLE}</span>
               </h1>
               {CONDUCT_INTRO.map((text) => (
                 <p key={text} className="mt-6 max-w-3xl font-sans text-[15px] leading-relaxed text-muted">
@@ -140,6 +158,10 @@ export default function CodeOfConductPage() {
         </section>
       </main>
       <Footer />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
     </>
   );
 }
