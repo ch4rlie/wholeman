@@ -107,8 +107,16 @@ If a man is asked to leave, he is told why, by a person, not by silence.
 
 ## If something goes wrong
 
-Tell your facilitator, or email **hello@wholeman.org**. If the problem is the
-facilitator, email the address — it reaches the founders directly.
+Tell your facilitator. If the facilitator is the problem, or you would rather
+not go through him, write to a founder directly:
+
+- Charlie Grove — **charlie@wholeman.org**
+- Ccowl — **ccowl@wholeman.org**
+
+**If your concern is about one of us, write to the other.** We are a small
+organisation and we are not going to pretend there is an independent complaints
+department. What we can promise is that you will never have to raise a concern
+about a man with that same man.
 
 You will get a reply. You will not be managed, and you will not be told you
 misunderstood what happened to you.

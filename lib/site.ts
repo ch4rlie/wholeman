@@ -1,8 +1,10 @@
 export const siteConfig = {
   // RSVP links + next date live in lib/call-schedule.ts (one Luma event per occurrence)
   callSchedule: { cadence: "Every other Thursday", time: "7pm PT / 10pm ET" },
-  // NOTE: confirm this mailbox exists before launch (used as mailto fallback on the apply form)
-  contactEmail: "hello@wholeman.org",
+  // A real, monitored mailbox. The apply form shows this only when submission
+  // FAILED, so a dead address here loses the message it exists to rescue.
+  // hello@wholeman.org was never created and must not be used.
+  contactEmail: "charlie@wholeman.org",
   nav: [
     { label: "Circles", href: "/circles" },
     { label: "Coaching", href: "/coaching" },
