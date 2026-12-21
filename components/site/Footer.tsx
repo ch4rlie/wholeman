@@ -25,6 +25,9 @@ export function Footer() {
         {siteConfig.social.map((s) => (
           <a key={s.label} href={s.href} className="transition hover:text-bone">{s.label}</a>
         ))}
+        <Link href="/code-of-conduct" className="transition hover:text-bone">
+          Code of Conduct
+        </Link>
       </div>
       <p className="mx-auto mb-4 max-w-2xl font-sans text-xs leading-relaxed text-faint">
         {siteConfig.disclaimer}

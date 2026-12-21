@@ -6,8 +6,11 @@ we make to you.
 It is not a contract we intend to enforce against you. It exists because a
 circle only works when every man in it knows what the others have promised.
 
-Read it alongside the **WholeMan Code of Conduct**, which covers confidentiality,
-respect, and conduct in every WholeMan space. Both together are the whole deal.
+Read it alongside the **WholeMan Code of Conduct** —
+https://wholeman.org/code-of-conduct — which covers confidentiality and its
+limits, respect, and conduct in every WholeMan space. Both together are the whole
+deal, and the Code of Conduct is the one that tells you where confidentiality
+stops.
 
 ---
 

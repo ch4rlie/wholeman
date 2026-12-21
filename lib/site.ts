@@ -360,10 +360,18 @@ export const siteConfig = {
     header: "Who's leading this.",
     intro:
       "We're in this together, because we believe what we're asking of you: no man should do it alone.",
+    // `email` is the Code of Conduct's reporting path, so each one must be a
+    // real mailbox a founder reads. See lib/site.test.ts.
     people: [
-      { name: "Ccowl", role: "Co-founder", photo: "/photos/ty.jpg", bio: null },
-      { name: "Charlie Grove", role: "Co-founder", photo: null, bio: null },
-    ] as readonly { name: string; role: string; photo: string | null; bio: string | null }[],
+      { name: "Ccowl", role: "Co-founder", photo: "/photos/ty.jpg", bio: null, email: "ccowl@wholeman.org" },
+      { name: "Charlie Grove", role: "Co-founder", photo: null, bio: null, email: "charlie@wholeman.org" },
+    ] as readonly {
+      name: string;
+      role: string;
+      photo: string | null;
+      bio: string | null;
+      email: string;
+    }[],
   },
 } as const;
 

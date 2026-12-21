@@ -2,13 +2,17 @@ Subject: Your WholeMan circle — the agreements
 
 Hi Roland,
 
-Glad you're in. Both documents are below.
+Glad you're in. Here are both documents.
 
-**The WholeMan Code of Conduct** covers how we behave in every WholeMan space —
-confidentiality and its limits, respect, and what ends a membership.
+**The WholeMan Code of Conduct** is here:
+https://wholeman.org/code-of-conduct
 
-**The Brotherhood Agreement** covers your circle specifically — the three calls a
-month, attendance, what you bring, and what we commit to you.
+It covers how we behave in every WholeMan space — confidentiality and its limits,
+respect, and what ends a membership.
+
+**The Brotherhood Agreement** is below in this email. It covers your circle
+specifically — the three calls a month, attendance, what you bring, and what we
+commit to you.
 
 Two things worth saying up front rather than leaving you to find them:
 
@@ -24,7 +28,7 @@ two. Everything else said in the circle stays in it.
 
 What happens next:
 
-1. Read both documents.
+1. Read the Code of Conduct at the link above, and the Agreement below.
 2. Reply to this email and say you've read them and you're in. That's the whole
    process — no signature, no form.
 3. I'll send the Telegram invite and the calendar invites for your first month.

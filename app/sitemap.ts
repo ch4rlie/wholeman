@@ -11,6 +11,7 @@ const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: "/podcast", priority: 0.6 },
   { path: "/about", priority: 0.5 },
   { path: "/apply", priority: 0.6 },
+  { path: "/code-of-conduct", priority: 0.4 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
