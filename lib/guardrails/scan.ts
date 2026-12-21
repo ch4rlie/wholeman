@@ -29,8 +29,11 @@ function escapeRegExp(value: string): string {
 /**
  * A phrase's source for a regex that matches it however its separators are
  * written: `trained facilitator` also matches `trained-facilitator`, a double
- * space and a line break. Word boundaries still apply around the result,
- * because every separator in the class is a non-word character.
+ * space and a line break. Because every separator in the class is a non-word
+ * character, a word boundary is implied around each INTERNAL gap — the phrase's
+ * own words cannot run together with each other. Nothing is implied at the
+ * phrase's outer edges: a caller that needs `our therapist` to miss `your
+ * therapist` has to add the leading `\b` itself.
  */
 function separatorFlexible(phrase: string): string {
   return phrase
@@ -112,8 +115,14 @@ export function scanText(file: string, text: string, options: ScanOptions = {}):
   const violations: Violation[] = [];
 
   // Hard-banned phrases are checked against the raw text: no allowlist escape.
+  //
+  // A LEADING word boundary only, and deliberately so. Without it the match is a
+  // bare substring, so `our therapist` fires on `your therapist` and blocks
+  // ordinary referral copy. A trailing boundary would cost real protection: the
+  // list is suffix-greedy on purpose, so `we treat` must keep catching
+  // `we treated` and `certified` must keep catching `certifications`.
   for (const phrase of distinctPhrases(HARD_BANNED)) {
-    if (new RegExp(separatorFlexible(phrase), "i").test(text)) {
+    if (new RegExp(`\\b${separatorFlexible(phrase)}`, "i").test(text)) {
       violations.push({ file, phrase, rule: "hard" });
     }
   }

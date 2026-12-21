@@ -61,3 +61,70 @@ describe("guardrail bypasses", () => {
     expect(scanText("app/foo/page.tsx", title, { metadata: true }).length).toBeGreaterThan(0);
   });
 });
+
+/** The hard-banned violations in a scan, which is what the boundary rule governs. */
+function hard(text: string): string[] {
+  return scanText("a.mdx", text)
+    .filter((v) => v.rule === "hard")
+    .map((v) => v.phrase);
+}
+
+/**
+ * The hard-banned matcher carries a LEADING word boundary and no trailing one.
+ * Both halves of that are load-bearing, and a well-meant edit breaks one or the
+ * other: adding `\b` to the end re-opens the suffix forms, dropping it from the
+ * front re-opens the substring false positives.
+ */
+describe("the hard-banned word boundary", () => {
+  it("does not fire on 'your therapist', which merely contains 'our therapist'", () => {
+    expect(hard("He is not your therapist.")).toEqual([]);
+  });
+
+  it("does not fire on other words that swallow a banned phrase", () => {
+    expect(hard("Four counselors sat in the room.")).toEqual([]);
+    expect(hard("Your counsellors can help with that.")).toEqual([]);
+  });
+
+  it("still fires on the phrase itself, plural and all", () => {
+    expect(hard("our therapists run every circle.")).toContain("our therapist");
+    expect(hard("one of our therapists")).not.toEqual([]);
+    expect(hard("our counselors are here for you.")).toContain("our counselors");
+  });
+
+  it("still fires on suffixed forms, which have no trailing boundary to stop them", () => {
+    expect(hard("we treated forty men last year.")).toContain("we treat");
+    expect(hard("we diagnosed him on the spot.")).toContain("we diagnose");
+    expect(hard("mental health professionals on staff.")).toContain("mental health professional");
+    expect(hard("two staff psychologists")).toContain("staff psychologist");
+  });
+
+  it("still fires on a credential word however the copy dresses it up", () => {
+    expect(hard("a certified facilitator")).toContain("certified");
+    expect(hard("a certified-facilitator")).toContain("certified");
+    expect(hard("our team is non-certified and accredited")).toEqual(
+      expect.arrayContaining(["certified", "accredited"]),
+    );
+  });
+
+  /**
+   * A deliberate consequence of the leading boundary: `uncertified` has no
+   * boundary before `certified`, so it no longer matches. That is the right
+   * outcome — the list exists to catch claims of clinical competence, and
+   * saying the facilitators are uncertified is the opposite of such a claim.
+   * Hyphenated and spaced negations ("non-certified", "not certified") still
+   * match, so nothing is laundered by writing the denial as two words.
+   */
+  it("lets honest copy say the facilitators are uncertified", () => {
+    expect(scanText("a.mdx", "Our facilitators are uncertified and unaccredited.")).toEqual([]);
+  });
+
+  it("keeps the separator bypasses closed as hard violations, not merely as hits", () => {
+    expect(hard("men who meet weekly with a trained\nfacilitator.")).toContain("trained facilitator");
+    expect(hard("a trained  facilitator")).toContain("trained facilitator");
+    expect(hard("a trained-facilitator")).toContain("trained facilitator");
+    expect(hard("and one of our\ntherapists.")).not.toEqual([]);
+    // Both spellings share one matcher, so both report as the list writes it first.
+    expect(hard("our evidence based method works.")).toContain("evidence-based");
+    expect(hard("our evidence-based method works.")).toContain("evidence-based");
+  });
+});
