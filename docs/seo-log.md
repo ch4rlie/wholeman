@@ -451,3 +451,60 @@ makes it in two sentences.
 
 Verification: 159 tests across 30 files, `tsc --noEmit` clean, build green, all
 sixteen content routes prerendered.
+
+---
+
+## 2026-12-21 — Code of Conduct published, and a dead mailbox found
+
+Not an SEO push. A man accepted a founding circle seat and was waiting on two
+documents the outreach email had promised him, neither of which existed.
+
+**`/code-of-conduct` is live and passes verify_live.sh 9/9.** Footer-linked
+sitewide, in the sitemap at 0.4, 23 URLs total. `WebPage` JSON-LD — schema.org
+has no code-of-conduct type and claiming a richer one to satisfy the validator
+would misdescribe the page.
+
+**The page is the single source.** `docs/code-of-conduct.md` holds a pointer and
+no copy of the text. The six agreements render from
+`siteConfig.agreements.items` and the disclaimer from `siteConfig.disclaimer`,
+so the trust page cannot contradict what `/circles` sells — and reusing the
+disclaimer verbatim is also what keeps `APPROVED_REFERRALS` satisfied.
+
+**`hello@wholeman.org` never existed.** It sat in `siteConfig.contactEmail`
+behind a "confirm this mailbox exists before launch" comment added during the
+July circles merge. Nothing enforced it, so it survived launch. The apply form
+shows that address *only when submission has failed*, with the words "so your
+message doesn't disappear" — the one path built to rescue a man's message
+pointed at a mailbox nobody owned. Latent rather than active: Charlie confirmed
+applications were arriving, so the sending path was fine. `lib/site.test.ts` now
+pins the address to an allowlist and names the dead one so it cannot return.
+
+**A comment is not a test.** That is the whole lesson. The note was accurate,
+prominent, and ignored for five months.
+
+**Confidentiality now has stated limits.** The site said "What's said here stays
+here" unqualified, which is a promise WholeMan cannot keep. Both documents name
+the two overrides — risk to life, abuse of a child — up front, so a man learns
+them in his own time rather than at the moment confidence is broken.
+
+**The reporting path names both founders, not a shared inbox.** A shared address
+is worse than useless for a concern about a founder: there is no way to reach one
+without the other reading it. The page states the rule outright — a concern about
+one of us goes to the other — and says plainly that there is no independent
+complaints department, because there isn't one.
+
+**Guardrail bug found by writing prose, not by testing.** The sentence "He is not
+your therapist" tripped the hard-banned entry `our therapist`, because the
+hard-ban check built its regex with no word boundaries while the clinical check
+used `\b...\b`. Fixed in `7d9b732` with a *leading* boundary only: a trailing one
+would have cost real protection, since the list is suffix-greedy on purpose and
+`we treat` must keep catching `we treated`. The file comment claiming boundaries
+"still apply" was wrong and now explains that nothing is implied at a phrase's
+outer edges.
+
+Verification: 177 tests across 32 files, `tsc --noEmit` clean, lint clean, build
+green, `/code-of-conduct` prerendered, live page 9/9.
+
+**Still open:** AI Overview status remains `unknown` on all seventeen pages and
+Search Console is still unverified. Sixteen content pages have now shipped
+against zero measurement.
