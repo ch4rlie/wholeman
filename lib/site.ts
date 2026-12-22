@@ -121,9 +121,9 @@ export const siteConfig = {
     intro: "We run on a few agreements every man commits to:",
     items: [
       // Not "what's said here stays here": that promises blanket secrecy, which
-      // reads as "don't tell your wife anything" and is not the rule. A man's own
-      // share is his to take home; another man's story is what stays.
-      ["Confidentiality.", "Another man's story stays in the room. Yours is yours to take home."],
+      // reads as "tell nobody at home anything" and is not the rule. A man's own
+      // share is his to take home; another man's story needs his permission.
+      ["Confidentiality.", "Your own story is yours to tell. Another man's needs his permission."],
       ["Ownership.", "Each man speaks from his own experience and owns it."],
       ["Consent before feedback.", "We ask before offering a reflection or advice."],
       ["No rescuing.", "We let a man feel what he feels instead of rushing to fix him."],

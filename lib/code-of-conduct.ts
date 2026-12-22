@@ -51,9 +51,9 @@ export const CONDUCT_SECTIONS: readonly ConductSection[] = [
     id: "confidentiality",
     heading: "Confidentiality, and its limits",
     paragraphs: [
-      "What you say in a circle is yours. Take it home. If your wife asks what you talked about, tell her — what you said, what it stirred up, what you are trying to change. A room you cannot mention at home is the kind of compartment most of us came here to stop keeping, and we are not going to ask you to build another one.",
-      "What another man says is his. That is the whole of the rule, and it is narrower than it sounds: you don't carry his story out of the room. Not to your wife, not to a friend, not as an anonymous example. Not because it is a secret, but because it isn't yours to tell — the same reason you wouldn't pass on what a friend told you about his marriage.",
-      "In practice the line is easy. You can say that another man's share wrecked you, or that you heard something that made you want to go home and do better. You can say all of that without the details of his situation, and he does not need those details travelling through other households to get back to his wife.",
+      "What you say in a circle is yours. Take it home and talk about it with whoever you want. Nobody here is asking you to keep a part of your life hidden.",
+      "What another man says is his. We don't repeat another man's story outside the room without his permission. If you want to tell someone something he said, ask him first — most men say yes, and asking costs you nothing.",
+      "That is the whole rule. You can always say that a man's share hit you hard, or that you heard something that made you want to go home and do better. You don't need his details to say that.",
       "There are two limits on all of this, and we would rather you hear them now than discover them later:",
     ],
     definitions: [
@@ -89,7 +89,7 @@ export const CONDUCT_SECTIONS: readonly ConductSection[] = [
     bullets: [
       "Contempt, mockery, or humiliation of any man in the room",
       "Advice no one asked for, after being told no",
-      "Speaking for another man's wife, ex, or children as though they were here to answer",
+      "Speaking for another man's wife, partner, ex, or children as though they were here to answer",
       "Racism, homophobia, and the rest of it — we don't debate this",
       "Recruiting: no selling, pitching, or prospecting the men in your circle",
       "Bringing a woman's private information into the room as evidence against her",
