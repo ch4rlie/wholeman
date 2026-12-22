@@ -51,9 +51,10 @@ export const CONDUCT_SECTIONS: readonly ConductSection[] = [
     id: "confidentiality",
     heading: "Confidentiality, and its limits",
     paragraphs: [
-      "What's said in a circle stays in the circle. You don't repeat another man's story — not to your wife, not to a friend, not as an anonymous example. If something another man said changed you, you can say that it changed you. You don't hand over his story to prove it.",
-      "You are always free to share your own experience.",
-      "There are two limits, and we would rather you hear them now than discover them later:",
+      "What you say in a circle is yours. Take it home. If your wife asks what you talked about, tell her — what you said, what it stirred up, what you are trying to change. A room you cannot mention at home is the kind of compartment most of us came here to stop keeping, and we are not going to ask you to build another one.",
+      "What another man says is his. That is the whole of the rule, and it is narrower than it sounds: you don't carry his story out of the room. Not to your wife, not to a friend, not as an anonymous example. Not because it is a secret, but because it isn't yours to tell — the same reason you wouldn't pass on what a friend told you about his marriage.",
+      "In practice the line is easy. You can say that another man's share wrecked you, or that you heard something that made you want to go home and do better. You can say all of that without the details of his situation, and he does not need those details travelling through other households to get back to his wife.",
+      "There are two limits on all of this, and we would rather you hear them now than discover them later:",
     ],
     definitions: [
       [

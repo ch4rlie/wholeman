@@ -120,7 +120,10 @@ export const siteConfig = {
     header: "How we keep it real and safe.",
     intro: "We run on a few agreements every man commits to:",
     items: [
-      ["Confidentiality.", "What's said here stays here."],
+      // Not "what's said here stays here": that promises blanket secrecy, which
+      // reads as "don't tell your wife anything" and is not the rule. A man's own
+      // share is his to take home; another man's story is what stays.
+      ["Confidentiality.", "Another man's story stays in the room. Yours is yours to take home."],
       ["Ownership.", "Each man speaks from his own experience and owns it."],
       ["Consent before feedback.", "We ask before offering a reflection or advice."],
       ["No rescuing.", "We let a man feel what he feels instead of rushing to fix him."],
