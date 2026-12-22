@@ -1,23 +1,20 @@
-Subject: Roland's waiting — when can we start?
+Subject: Roland — when can we start?
 
 Ty,
 
-Roland came in through the form and said yes to a circle last Wednesday. He's
-been waiting on us for five days, so I want to send him the agreement today.
+I want to send Roland the agreement today.
 
-Two things:
+Two things before I do:
 
-**Can you read the Code of Conduct?** https://wholeman.org/code-of-conduct
+**Read the Code of Conduct:** https://wholeman.org/code-of-conduct
 
-Mainly the confidentiality part. The first draft read like we were telling men
-they can't talk to their wives, which I didn't like — I tell my wife about the
-groups I'm in. So it's rewritten: your own share is yours to take home, what
-stays in the room is another man's story. Tell me if that's still off.
+Pay attention to the confidentiality section and tell me if you'd put it
+differently. It's the part Roland is actually agreeing to.
 
-**When do we first meet?** Roland needs a date, and it's also when his first
-payment starts. Right now it's him, you and me — who else is close from the
-calls, and do we start small or wait for six?
+**When do we first meet?** He needs a date, and that's when his payment starts.
+Right now it's him, you and me — who else is close from the calls, and do we
+start small or hold for six?
 
-Give me a date and I'll send him everything.
+Give me a date and I'll send it.
 
 Charlie
